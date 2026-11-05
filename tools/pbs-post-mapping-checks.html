@@ -1,34 +1,37 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>PBS Mapping Tool v5.1 - Part 2: Verification</title>
     <style>
         body {
             font-family: Arial, sans-serif;
         }
+
         .section {
             margin-bottom: 40px;
         }
+
         .hidden {
             display: none;
         }
-        
+
         /* --- STYLES FOR EMBEDDED CODE EDITORS --- */
         .ccl-editor {
             width: 100%;
-            height: 250px; 
+            height: 250px;
             font-family: monospace;
             font-size: 12px;
             background-color: #f4f4f4;
             border: 1px solid #ccc;
             padding: 10px;
-            box-sizing: border-box; 
+            box-sizing: border-box;
             white-space: pre;
             overflow: auto;
             margin-top: 10px;
             margin-bottom: 10px;
         }
-        
+
         button {
             padding: 8px 16px;
             cursor: pointer;
@@ -41,21 +44,25 @@
             margin-top: 15px;
             font-size: 0.9em;
         }
-        .verification-table th, .verification-table td {
+
+        .verification-table th,
+        .verification-table td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
         }
+
         .verification-table th {
             background-color: #f2f2f2;
             font-weight: bold;
         }
+
         .score-cell {
             font-weight: bold;
             text-align: center !important;
             color: #333;
         }
-        
+
         /* Generic Table for Error Checking */
         .generic-table {
             width: 100%;
@@ -63,16 +70,20 @@
             margin-top: 10px;
             font-size: 0.9em;
         }
-        .generic-table th, .generic-table td {
+
+        .generic-table th,
+        .generic-table td {
             border: 1px solid #ddd;
             padding: 6px;
             text-align: left;
         }
+
         .generic-table th {
-            background-color: #ffe5e5; /* Light red for error tables */
+            background-color: #ffe5e5;
+            /* Light red for error tables */
             color: #c00;
         }
-        
+
         .success-box {
             background-color: #c6f6d5;
             border: 1px solid #48bb78;
@@ -82,6 +93,7 @@
             text-align: center;
             margin-top: 20px;
         }
+
         .settings-box {
             border: 1px solid #ccc;
             padding: 20px;
@@ -92,12 +104,14 @@
         }
     </style>
 </head>
+
 <body>
 
     <div id="errorCheck1Section" class="section">
         <h2>Part 1: Check Errors - Hospital or Prescriber Type</h2>
         <p>
-            <strong>Step 1:</strong> Use the script below to identify any incorrect mappings due to hospital or prescriber type.
+            <strong>Step 1:</strong> Use the script below to identify any incorrect mappings due to hospital or
+            prescriber type.
         </p>
 
         <textarea id="errorCheck1CCL" class="ccl-editor" placeholder="Loading script..."></textarea>
@@ -120,9 +134,10 @@
             Load data from clipboard into this tool
         </button>
         <div id="errorCheck1Container"></div>
-        
+
         <br><br>
-        <button id="goToErrorCheck2Btn" style="background-color: #d69e2e; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+        <button id="goToErrorCheck2Btn"
+            style="background-color: #d69e2e; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
             Next: Check Synonym Type Errors
         </button>
     </div>
@@ -155,7 +170,8 @@
         <div id="errorCheck2Container"></div>
 
         <br><br>
-        <button id="goToVerificationBtn" style="background-color: #d69e2e; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+        <button id="goToVerificationBtn"
+            style="background-color: #d69e2e; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
             Next: Verification
         </button>
     </div>
@@ -188,9 +204,10 @@
             <p>The table below compares the PBS Name and Our Name with a calculated match score.</p>
             <div id="verificationTableContainer"></div>
         </div>
-        
+
         <br>
-        <button id="goToFinalizeBtn" class="hidden" style="background-color: #805ad5; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+        <button id="goToFinalizeBtn" class="hidden"
+            style="background-color: #805ad5; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">
             Next: Finalize
         </button>
     </div>
@@ -201,13 +218,13 @@
             <h1 style="margin: 0; font-size: 2em;">Process Complete!</h1>
             <p style="font-size: 1.2em;">You have successfully completed the PBS Mapping workflow.</p>
         </div>
-        
+
         <div class="settings-box">
             <h3>Session Summary</h3>
             <p><strong>Items Verified:</strong> <span id="summaryTotal">0</span></p>
             <p>Make sure to double check any error reports if they were not zero.</p>
         </div>
-        
+
         <button onclick="location.reload()" style="background-color: #718096; color: white;">Start New Session</button>
     </div>
 
@@ -277,8 +294,7 @@ WITH TIME = 20,
 	SEPARATOR=" ",
 	FORMAT`,
 
-            errorCheck2: `SELECT	DISTINCT 	;RETRIEVES CODES THAT ARE INCORRECTLY MAPPED due to hospital type and prescriber type.
-/* Notes: Faras updated my code to get this code */
+            errorCheck2: `SELECT	DISTINCT 	;RETRIEVES CODES WHERE THE WRONG SYNONYM TYPE IS MAPPED
 	    DOMAIN = CURDOMAIN
 	    , PBS_CODE = P_L.PBS_ITEM_CODE
         , PBS_DRUG_ID = P_O_M.PBS_DRUG_ID
@@ -403,9 +419,9 @@ WITH TIME = 20,
         function copyFromTextArea(textAreaId) {
             const textArea = document.getElementById(textAreaId);
             if (!textArea) return;
-            
+
             const textToCopy = textArea.value;
-            
+
             navigator.clipboard.writeText(textToCopy)
                 .then(() => {
                     alert('Code copied to clipboard.');
@@ -430,7 +446,7 @@ WITH TIME = 20,
                 return obj;
             });
         }
-        
+
         // --- Jaro-Winkler for Verification Scoring ---
         function jaroWinkler(s1, s2) {
             if (!s1 || !s2) return 0; // Handle nulls safely
@@ -508,7 +524,7 @@ WITH TIME = 20,
         // --- PART 2 -> 3 NAVIGATION (Error Check 2 -> Verification) ---
         const copyErrorCheck2Btn = document.getElementById('copyErrorCheck2Btn');
         const loadErrorCheck2Btn = document.getElementById('loadErrorCheck2Btn');
-        const goToVerificationBtn = document.getElementById('goToVerificationBtn'); 
+        const goToVerificationBtn = document.getElementById('goToVerificationBtn');
 
         copyErrorCheck2Btn.addEventListener('click', () => {
             copyFromTextArea("errorCheck2CCL");
@@ -563,7 +579,7 @@ WITH TIME = 20,
         // --- GENERIC TABLE RENDERER ---
         function renderGenericTable(data, containerId) {
             const container = document.getElementById(containerId);
-            container.innerHTML = ''; 
+            container.innerHTML = '';
 
             if (!data || data.length === 0) {
                 container.innerHTML = '<p style="color: green; font-weight: bold;">0 Results Found (Good!)</p>';
@@ -576,7 +592,7 @@ WITH TIME = 20,
             const headers = Object.keys(data[0]);
             const thead = document.createElement('thead');
             const headerRow = document.createElement('tr');
-            
+
             headers.forEach(key => {
                 const th = document.createElement('th');
                 th.innerText = key;
@@ -602,13 +618,13 @@ WITH TIME = 20,
         // --- VERIFICATION TABLE RENDERER ---
         function renderVerificationTable(data) {
             const container = document.getElementById('verificationTableContainer');
-            container.innerHTML = ''; 
+            container.innerHTML = '';
 
             const table = document.createElement('table');
             table.className = 'verification-table';
 
             if (data.length === 0) return;
-            
+
             // Populate Summary for the final page
             document.getElementById('summaryTotal').innerText = data.length;
 
@@ -628,13 +644,13 @@ WITH TIME = 20,
 
             const thead = document.createElement('thead');
             const headerRow = document.createElement('tr');
-            
+
             headers.forEach(key => {
                 const th = document.createElement('th');
                 th.innerText = key;
                 headerRow.appendChild(th);
             });
-            
+
             const thScore = document.createElement('th');
             thScore.innerText = "Match Score";
             headerRow.appendChild(thScore);
@@ -646,11 +662,11 @@ WITH TIME = 20,
 
             enrichedData.forEach(row => {
                 const tr = document.createElement('tr');
-                
+
                 let score = row._score;
                 let scorePercent = Math.round(score * 100);
 
-                let hue = score * 120; 
+                let hue = score * 120;
                 let colorStyle = `background-color: hsl(${hue}, 100%, 85%);`;
 
                 headers.forEach(key => {
@@ -677,4 +693,5 @@ WITH TIME = 20,
 
     </script>
 </body>
+
 </html>
