@@ -1,7 +1,7 @@
 # wh-bookmarks
 
 A web-based bookmark site for Digital Health team members at Western Health.  
-This site provides quick access to frequently used links, tools, documentation, and resources relevant to Cerner, Cherwell, HL7, Pharmacy, and other internal systems.
+This site provides quick access to frequently used links, tools, documentation, and resources relevant to Cerner, Service Now, HL7, Pharmacy, and other internal systems.
 
 > **Note:**  
 > This repository does **not** contain any sensitive or confidential data.  
@@ -11,7 +11,7 @@ This site provides quick access to frequently used links, tools, documentation, 
 
 - **Searchable Bookmarks:** Quickly filter and find links using the search bar.
 - **Environment Links:** Direct access to Cerner environments (PROD, CERT, BUILD, etc.).
-- **Cherwell Integration:** Open incidents, problems, tasks, and knowledge articles in both browser and desktop app.
+- **Service Now:** Direct link to the Service Now portal.
 - **Documentation:** Links to OneNotes, SharePoint, and internal documentation.
 - **Developed Tools:** Access to custom tools for PBS mapping, anomaly checking, code generation, and more.
 - **Pharmacy & HL7 Resources:** Quick links to PBS, SNOMED, HL7 guides, and related resources.

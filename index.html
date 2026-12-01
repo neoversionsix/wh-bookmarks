@@ -99,7 +99,7 @@
   <script>
 
     // Arrays to keep track of elements to hide/filter
-    let divIdsToHide = ['cherwellTicketSection', 'cernerEnvironments', 'yetAnotherDivId'];
+    let divIdsToHide = ['cernerEnvironments', 'yetAnotherDivId'];
     let elementsToFilter = ['hr', '.text-container', 'br'];
 
     // Clear Search bar button functionality
@@ -137,95 +137,6 @@
       });
     }
 
-
-    // Existing functions - now used for "in browser" buttons
-    function goToIncident() {
-      // Takes the user input from #incidentInput and opens in browser
-      var incidentNumber = document.getElementById("incidentInput").value;
-      if (incidentNumber) {
-        var url = "https://servicedesk.wh.org.au/CherwellClient/Access/incident/" + incidentNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter an incident number");
-      }
-    }
-
-    function goToProblem() {
-      // Takes the user input from #problemInput and opens in browser
-      var problemNumber = document.getElementById("problemInput").value;
-      if (problemNumber) {
-        var url = "https://servicedesk.wh.org.au/CherwellClient/Access/problem/" + problemNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a problem number");
-      }
-    }
-
-    function goToTask() {
-      // Takes the user input from #taskInput and opens in browser
-      var taskNumber = document.getElementById("taskInput").value;
-      if (taskNumber) {
-        var url = "https://servicedesk.wh.org.au/CherwellClient/Access/task/" + taskNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a task number");
-      }
-    }
-
-    function goToKnowledgearticle() {
-      // Takes the user input from #knowledgearticleInput and opens in browser
-      var knowledgearticleNumber = document.getElementById("knowledgearticleInput").value;
-      if (knowledgearticleNumber) {
-        var url = "https://servicedesk.wh.org.au/CherwellClient/Access/knowledgearticle/" + knowledgearticleNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a task number");
-      }
-    }
-
-    /* 
-      NEW Desktop-App Functions 
-      These open CherwellClient:// URLs directly in the Cherwell rich client 
-    */
-    function goToIncidentDesktop() {
-      var incidentNumber = document.getElementById("incidentInput").value;
-      if (incidentNumber) {
-        var url = "CherwellClient://commands/goto?rectype=Incident&PublicId=" + incidentNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter an incident number");
-      }
-    }
-
-    function goToProblemDesktop() {
-      var problemNumber = document.getElementById("problemInput").value;
-      if (problemNumber) {
-        var url = "CherwellClient://commands/goto?rectype=Problem&PublicId=" + problemNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a problem number");
-      }
-    }
-
-    function goToTaskDesktop() {
-      var taskNumber = document.getElementById("taskInput").value;
-      if (taskNumber) {
-        var url = "CherwellClient://commands/goto?rectype=Task&PublicId=" + taskNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a task number");
-      }
-    }
-
-    function goToKnowledgeArticleDesktop() {
-      var knowledgearticleNumber = document.getElementById("knowledgearticleInput").value;
-      if (knowledgearticleNumber) {
-        var url = "CherwellClient://commands/goto?rectype=KnowledgeArticle&PublicId=" + knowledgearticleNumber;
-        window.open(url, '_blank');
-      } else {
-        alert("Please enter a task number");
-      }
-    }
 
   </script>
 </head>
@@ -330,43 +241,13 @@
     <br><br>
     <hr>
   </div>
-  <!-- CHERWELL -->
+  <!-- SERVICE NOW & ASANA -->
   <div>
-    <h2 class="text-container">Cherwell and Asana</h2>
-    <a href="https://servicedesk.wh.org.au/CherwellClient/" target="_blank"><button>Cherwell Web</button></a>
-    <a href="https://servicedesk.wh.org.au/CherwellPortal/" target="_blank"><button>Cherwell Portal</button></a>
-    <a href="CherwellClient://commands/goto?" target="_blank"><button>Open Cherwell Desktop App</button></a>
-    <a href="https://servicedesk.wh.org.au/CherwellClient/Access/New/incident" target="_blank"><button>Create New
-        Incident</button></a>
+    <h2 class="text-container">Service Now and Asana</h2>
+    <a href="https://servicedesk.wh.org.au/" target="_blank"><button>Service Now</button></a>
     <a href="https://app.asana.com/0/home/" target="_blank"><button>ASANA</button></a>
     <a href="https://app.asana.com/0/search?completion=incomplete&assignees.ids=1107721542354482~1120992791438433~1200219084261440~1200167585789642~1134609015827966&any_projects.ids=1149511162792299
 " target="_blank"><button>ASANA DMT LIST</button></a>
-
-    <div id="cherwellTicketSection">
-      <!-- Now the desktop app button is on the left, browser button is on the right -->
-      <div class="container">
-        <input type="text" id="incidentInput" placeholder="Enter Incident Number">
-        <!-- Desktop App on the left -->
-        <button onclick="goToIncidentDesktop()">Go To Incident in desktop app</button>
-        <!-- Browser button on the right -->
-        <button onclick="goToIncident()">Go To Incident in browser</button>
-      </div>
-      <div class="container">
-        <input type="text" id="problemInput" placeholder="Enter Problem Number">
-        <button onclick="goToProblemDesktop()">Go To Problem in desktop app</button>
-        <button onclick="goToProblem()">Go To Problem in browser</button>
-      </div>
-      <div class="container">
-        <input type="text" id="taskInput" placeholder="Enter Task Number">
-        <button onclick="goToTaskDesktop()">Go To Task in desktop app</button>
-        <button onclick="goToTask()">Go To Task in browser</button>
-      </div>
-      <div class="container">
-        <input type="text" id="knowledgearticleInput" placeholder="Enter KA Number">
-        <button onclick="goToKnowledgeArticleDesktop()">Go To Knowledge Article in desktop app</button>
-        <button onclick="goToKnowledgearticle()">Go To Knowledge Article in browser</button>
-      </div>
-    </div>
     <br>
     <hr>
     <h2 class="text-container">Western Health - Other</h2>
