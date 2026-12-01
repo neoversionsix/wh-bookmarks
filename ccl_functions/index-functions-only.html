@@ -1,322 +1,288 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Functions Reference Help</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            background-color: #f8f9fa;
-            color: #212529;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            padding: 20px 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-        }
-        h1 {
-            color: #063c4e;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        #searchInput {
-            width: 100%;
-            padding: 12px;
-            font-size: 16px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            box-sizing: border-box;
-        }
-        #functionList {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-        #functionList li {
-            border-bottom: 1px solid #e9ecef;
-        }
-        #functionList li a {
-            display: block;
-            padding: 12px 8px;
-            text-decoration: none;
-            color: #0056b3;
-            transition: background-color 0.2s ease-in-out;
-        }
-        #functionList li a:hover {
-            background-color: #f1f3f5;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Function Reference — Discern Explorer</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
 <body>
-
-    <div class="container">
-        <h1>Function Reference</h1>
-
-        <input type="text" id="searchInput" onkeyup="filterFunctions()" placeholder="Search for functions..">
-
-        <ul id="functionList">
-            <li><a href="HHFUNCTIONS-Using-Discern-Explorer.html">FUNCTIONS</a></li>
-            <li><a href="METASYMBOLS-Using-Discern-Explorer.html">METASYMBOLS</a></li>
-            <li><a href="ABS-Using-Discern-Explorer.html">ABS</a></li>
-            <li><a href="AESDECRYPT-Using-Discern-Explorer.html">AESDECRYPT</a></li>
-            <li><a href="AESDECRYPTFILE-Using-Discern-Explorer.html">AESDECRYPTFILE</a></li>
-            <li><a href="AESENCRYPT-Using-Discern-Explorer.html">AESENCRYPT</a></li>
-            <li><a href="AESENCRYPTFILE-Using-Discern-Explorer.html">AESENCRYPTFILE</a></li>
-            <li><a href="ALTER-Using-Discern-Explorer.html">ALTER</a></li>
-            <li><a href="ALTER2-Using-Discern-Explorer.html">ALTER2</a></li>
-            <li><a href="ALTER3-Using-Discern-Explorer.html">ALTER3</a></li>
-            <li><a href="ALTERLIST-Using-Discern-Explorer.html">ALTERLIST</a></li>
-            <li><a href="ARRAYJOIN-Using-Discern-Explorer.html">ARRAYJOIN</a></li>
-            <li><a href="ARRAYSPLIT-Using-Discern-Explorer.html">ARRAYSPLIT</a></li>
-            <li><a href="ASIS-Using-Discern-Explorer.html">ASIS</a></li>
-            <li><a href="ASSIGN-Using-Discern-Explorer.html">ASSIGN</a></li>
-            <li><a href="ASSIGN2-Using-Discern-Explorer.html">ASSIGN2</a></li>
-            <li><a href="ASSIGN3-Using-Discern-Explorer.html">ASSIGN3</a></li>
-            <li><a href="AVG-Using-Discern-Explorer.html">AVG</a></li>
-            <li><a href="BAND-Using-Discern-Explorer.html">BAND</a></li>
-            <li><a href="BLOBGET-Using-Discern-Explorer.html">BLOBGET</a></li>
-            <li><a href="BLOBGETLEN-Using-Discern-Explorer.html">BLOBGETLEN</a></li>
-            <li><a href="BNOT-Using-Discern-Explorer.html">BNOT</a></li>
-            <li><a href="BOR-Using-Discern-Explorer.html">BOR</a></li>
-            <li><a href="BSHIFT-Using-Discern-Explorer.html">BSHIFT</a></li>
-            <li><a href="BTEST-Using-Discern-Explorer.html">BTEST</a></li>
-            <li><a href="BUILD-Using-Discern-Explorer.html">BUILD</a></li>
-            <li><a href="BUILD2-Using-Discern-Explorer.html">BUILD2</a></li>
-            <li><a href="BUILD2CHK-Using-Discern-Explorer.html">BUILD2CHK( )</a></li>
-            <li><a href="BUILD3-Using-Discern-Explorer.html">BUILD3</a></li>
-            <li><a href="BXOR-Using-Discern-Explorer.html">BXOR</a></li>
-            <li><a href="CALCPOS-Using-Discern-Explorer.html">CALCPOS</a></li>
-            <li><a href="CALLPRG-Using-Discern-Explorer.html">CALLPRG</a></li>
-            <li><a href="CALLR-Using-Discern-Explorer.html">CALLR</a></li>
-            <li><a href="CCLIO-Using-Discern-Explorer.html">CCLIO( )</a></li>
-            <li><a href="CCLFMT-Using-Discern-Explorer.html">CCLFMT</a></li>
-            <li><a href="CCLREGEXP-Using-Discern-Explorer.html">CCLREGEXP</a></li>
-            <li><a href="CCLTIMER-Using-Discern-Explorer.html">CCLTIMER( )</a></li>
-            <li><a href="CEIL-Using-Discern-Explorer.html">CEIL</a></li>
-            <li><a href="CHAR-Using-Discern-Explorer.html">CHAR</a></li>
-            <li><a href="CHECK-Using-Discern-Explorer.html">CHECK</a></li>
-            <li><a href="CHECKDIC-Using-Discern-Explorer.html">CHECKDIC( )</a></li>
-            <li><a href="CHECKFUN-Using-Discern-Explorer.html">CHECKFUN</a></li>
-            <li><a href="CHECKPRG-Using-Discern-Explorer.html">CHECKPRG</a></li>
-            <li><a href="CHECKQUEUE-Using-Discern-Explorer.html">CHECKQUEUE</a></li>
-            <li><a href="CLASS-Using-Discern-Explorer.html">CLASS</a></li>
-            <li><a href="CLASSREF-Using-Discern-Explorer.html">CLASSREF</a></li>
-            <li><a href="CNVTACC-Using-Discern-Explorer.html">CNVTACC</a></li>
-            <li><a href="CNVTAGE-Using-Discern-Explorer.html">CNVTAGE</a></li>
-            <li><a href="CNVTAGE2-Using-Discern-Explorer.html">CNVTAGE2</a></li>
-            <li><a href="CNVTAGEDATETIME-Using-Discern-Explorer.html">CNVTAGEDATETIME</a></li>
-            <li><a href="CNVTALIAS-Using-Discern-Explorer.html">CNVTALIAS</a></li>
-            <li><a href="CNVTALPHANUM-Using-Discern-Explorer.html">CNVTALPHANUM</a></li>
-            <li><a href="CNVTBOOL-Using-Discern-Explorer.html">CNVTBOOL( )</a></li>
-            <li><a href="CNVTB10B16-Using-Discern-Explorer.html">CNVTB10B16</a></li>
-            <li><a href="CNVTB10B36-Using-Discern-Explorer.html">CNVTB10B36</a></li>
-            <li><a href="CNVTB16B10-Using-Discern-Explorer.html">CNVTB16B10</a></li>
-            <li><a href="CNVTB36B10-Using-Discern-Explorer.html">CNVTB36B10</a></li>
-            <li><a href="CNVTCAP-Using-Discern-Explorer.html">CNVTCAP</a></li>
-            <li><a href="CNVTDATE-Using-Discern-Explorer.html">CNVTDATE</a></li>
-            <li><a href="CNVTDATE2-Using-Discern-Explorer.html">CNVTDATE2</a></li>
-            <li><a href="CNVTDATETIME-Using-Discern-Explorer.html">CNVTDATETIME</a></li>
-            <li><a href="CNVTDATETIME2-Using-Discern-Explorer.html">CNVTDATETIME2</a></li>
-            <li><a href="CNVTDATETIMERDB-Using-Discern-Explorer.html">CNVTDATETIMERDB</a></li>
-            <li><a href="CNVTDATETIMEUTC-Using-Discern-Explorer.html">CNVTDATETIMEUTC</a></li>
-            <li><a href="CNVTDATETIMEUTC2-Using-Discern-Explorer.html">CNVTDATETIMEUTC2</a></li>
-            <li><a href="CNVTDATETIMEUTC3-Using-Discern-Explorer.html">CNVTDATETIMEUTC3</a></li>
-            <li><a href="CNVTHEXRAW-Using-Discern-Explorer.html">CNVTHEXRAW</a></li>
-            <li><a href="CNVTINT-Using-Discern-Explorer.html">CNVTINT</a></li>
-            <li><a href="CNVTJSONTOREC-Using-Discern-Explorer.html">CNVTJSONTOREC( )</a></li>
-            <li><a href="CNVTLOOKAHEAD-Using-Discern-Explorer.html">CNVTLOOKAHEAD</a></li>
-            <li><a href="CNVTLOOKBEHIND-Using-Discern-Explorer.html">CNVTLOOKBEHIND</a></li>
-            <li><a href="CNVTLONG-Using-Discern-Explorer.html">CNVTLONG</a></li>
-            <li><a href="CNVTLOWER-Using-Discern-Explorer.html">CNVTLOWER</a></li>
-            <li><a href="CNVTMIN-Using-Discern-Explorer.html">CNVTMIN</a></li>
-            <li><a href="CNVTMIN2-Using-Discern-Explorer.html">CNVTMIN2</a></li>
-            <li><a href="CNVTNLS-Using-Discern-Explorer.html">CNVTNLS( )</a></li>
-            <li><a href="CNVTNLSSORT-Using-Discern-Explorer.html">CNVTNLSSORT( )</a></li>
-            <li><a href="CNVTPHONE-Using-Discern-Explorer.html">CNVTPHONE( )</a></li>
-            <li><a href="CNVTRAWHEX-Using-Discern-Explorer.html">CNVTRAWHEX( )</a></li>
-            <li><a href="CNVTREAL-Using-Discern-Explorer.html">CNVTREAL( )</a></li>
-            <li><a href="CNVTRECTOJSON-Using-Discern-Explorer.html">CNVTRECTOJSON( )</a></li>
-            <li><a href="CNVTRECTOXML-Using-Discern-Explorer.html">CNVTRECTOXML( )</a></li>
-            <li><a href="CNVTSTRING-Using-Discern-Explorer.html">CNVTSTRING( )</a></li>
-            <li><a href="CNVTSTRINGCHK-Using-Discern-Explorer.html">CNVTSTRINGCHK( )</a></li>
-            <li><a href="CNVTTIME-Function-Using-Discern-Explorer.html">CNVTTIME( )</a></li>
-            <li><a href="CNVTTIME2-Using-Discern-Explorer.html">CNVTTIME2( )</a></li>
-            <li><a href="CNVTTIME3-Using-Discern-Explorer.html">CNVTTIME3( )</a></li>
-            <li><a href="CNVTTIMESTAMP-Using-Discern-Explorer.html">CNVTTIMESTAMP( )</a></li>
-            <li><a href="CNVTUPPER-Using-Discern-Explorer.html">CNVTUPPER( )</a></li>
-            <li><a href="CNVTXMLTOREC-Using-Discern-Explorer.html">CNVTXMLTOREC( )</a></li>
-            <li><a href="CONCAT-Using-Discern-Explorer.html">CONCAT( )</a></li>
-            <li><a href="COPYREC-Using-Discern-Explorer.html">COPYREC( )</a></li>
-            <li><a href="COST-Using-Discern-Explorer.html">COST( )</a></li>
-            <li><a href="COUNT-Using-Discern-Explorer.html">COUNT( )</a></li>
-            <li><a href="CUBE-Using-Discern-Explorer.html">CUBE</a></li>
-            <li><a href="CUME_DIST-Using-Discern-Explorer.html">CUME_DIST</a></li>
-            <li><a href="CURCODECOVER-Using-Discern-Explorer.html">CURCODECOVER</a></li>
-            <li><a href="CURFILE-Using-Discern-Explorer.html">CURFILE</a></li>
-            <li><a href="CURLOB-Using-Discern-Explorer.html">CURLOB</a></li>
-            <li><a href="CURLOCALE-Using-Discern-Explorer.html">CURLOCALE</a></li>
-            <li><a href="CURMEM-Using-Discern-Explorer.html">CURMEM</a></li>
-            <li><a href="CURPROG-Using-Discern-Explorer.html">CURPROG</a></li>
-            <li><a href="CURSUB-Using-Discern-Explorer.html">CURSUB</a></li>
-            <li><a href="DATEBIRTHFORMAT-Using-Discern-Explorer.html">DATEBIRTHFORMAT</a></li>
-            <li><a href="DATEDECEASEDFORMAT-Using-Discern-Explorer.html">DATEDECEASEDFORMAT</a></li>
-            <li><a href="DATETIMEADD-Using-Discern-Explorer.html">DATETIMEADD( )</a></li>
-            <li><a href="DATETIMECMP-Using-Discern-Explorer.html">DATETIMECMP( )</a></li>
-            <li><a href="DATETIMECMPUTC-Using-Discern-Explorer.html">DATETIMECMPUTC</a></li>
-            <li><a href="DATETIMEDIFF-Using-Discern-Explorer.html" rel="nofollow">DATETIMEDIFF</a></li>
-            <li><a href="DATETIMEFIND-Using-Discern-Explorer.html">DATETIMEFIND</a></li>
-            <li><a href="DATETIMEPART-Using-Discern-Explorer.html">DATETIMEPART</a></li>
-            <li><a href="DATETIMETRUNC-Using-Discern-Explorer.html">DATETIMETRUNC</a></li>
-            <li><a href="DATETIMEZONE-Using-Discern-Explorer.html">DATETIMEZONE</a></li>
-            <li><a href="DATETIMEZONEBYINDEX-Using-Discern-Explorer.html">DATETIMEZONEBYINDEX</a></li>
-            <li><a href="DATETIMEZONEBYNAME-Using-Discern-Explorer.html">DATETIMEZONEBYNAME</a></li>
-            <li><a href="DATETIMEZONEFORMAT-Using-Discern-Explorer.html">DATETIMEZONEFORMAT</a></li>
-            <li><a href="DATETIMEZONEUTC-Using-Discern-Explorer.html">DATETIMEZONEUTC</a></li>
-            <li><a href="DAY-Using-Discern-Explorer.html">DAY</a></li>
-            <li><a href="DECODE-Using-Discern-Explorer.html">DECODE</a></li>
-            <li><a href="DENSE_RANK-Using-Discern-Explorer.html">DENSE_RANK</a></li>
-            <li><a href="ERROR-Using-Discern-Explorer.html">ERROR</a></li>
-            <li><a href="EVALUATE-Using-Discern-Explorer.html">EVALUATE</a></li>
-            <li><a href="EVALUATE-2-Using-Discern-Explorer.html">EVALUATE 2</a></li>
-            <li><a href="EVEN-Using-Discern-Explorer.html">EVEN</a></li>
-            <li><a href="EXP-Using-Discern-Explorer.html">EXP</a></li>
-            <li><a href="EXPAND-Using-Discern-Explorer.html">EXPAND</a></li>
-            <li><a href="FILLSTRING-Using-Discern-Explorer.html">FILLSTRING</a></li>
-            <li><a href="FINDFILE-Using-Discern-Explorer.html">FINDFILE</a></li>
-            <li><a href="FINDSTRING-Using-Discern-Explorer.html">FINDSTRING</a></li>
-            <li><a href="FLOOR-Using-Discern-Explorer.html">FLOOR</a></li>
-            <li><a href="FORMAT-Using-Discern-Explorer.html">FORMAT</a></li>
-            <li><a href="GREATEST-Using-Discern-Explorer.html">GREATEST</a></li>
-            <li><a href="MAP-Using-Discern-Explorer.html">HASH MAP</a></li>
-            <li><a href="HOUR-Using-Discern-Explorer.html">HOUR</a></li>
-            <li><a href="ICHAR-Using-Discern-Explorer.html">ICHAR</a></li>
-            <li><a href="INITARRAY-Using-Discern-Explorer.html">INITARRAY</a></li>
-            <li><a href="ISNUMERIC-Using-Discern-Explorer.html">ISNUMERIC</a></li>
-            <li><a href="INITREC-Using-Discern-Explorer.html">INITREC</a></li>
-            <li><a href="JULIAN-Using-Discern-Explorer.html">JULIAN</a></li>
-            <li><a href="LEAST-Using-Discern-Explorer.html">LEAST</a></li>
-            <li><a href="LIST-Function-Using-Discern-Explorer.html">LIST( )</a></li>
-            <li><a href="LISTAGG-Using-Discern-Explorer.html">LISTAGG</a></li>
-            <li><a href="LOCATEVAL-Using-Discern-Explorer.html">LOCATEVAL</a></li>
-            <li><a href="LOCATEVALSORT-Using-Discern-Explorer.html">LOCATEVALSORT</a></li>
-            <li><a href="LOG-Using-Discern-Explorer.html">LOG</a></li>
-            <li><a href="LOG10-Using-Discern-Explorer.html">LOG10</a></li>
-            <li><a href="LOGICAL-Using-Discern-Explorer.html">LOGICAL</a></li>
-            <li><a href="MAP-Using-Discern-Explorer.html">MAP</a></li>
-            <li><a href="MAX-Using-Discern-Explorer.html">MAX</a></li>
-            <li><a href="MAXREC-Using-Discern-Explorer.html">MAXREC</a></li>
-            <li><a href="MAXVAL-Using-Discern-Explorer.html">MAXVAL</a></li>
-            <li><a href="MEDIAN-Using-Discern-Explorer.html">MEDIAN</a></li>
-            <li><a href="MEMALLOC-Using-Discern-Explorer.html">MEMALLOC</a></li>
-            <li><a href="MEMFREE-Using-Discern-Explorer.html">MEMFREE</a></li>
-            <li><a href="MEMREALLOC-Using-Discern-Explorer.html">MEMREALLOC</a></li>
-            <li><a href="MIN-Using-Discern-Explorer.html">MIN( )</a></li>
-            <li><a href="MINUTE-Using-Discern-Explorer.html">MINUTE</a></li>
-            <li><a href="MINVAL-Using-Discern-Explorer.html">MINVAL</a></li>
-            <li><a href="MOD-Using-Discern-Explorer.html">MOD( )</a></li>
-            <li><a href="MODIFY-Using-Discern-Explorer.html">MODIFY</a></li>
-            <li><a href="MODCHECK-Using-Discern-Explorer.html">MODCHECK</a></li>
-            <li><a href="MONTH-Using-Discern-Explorer.html">MONTH</a></li>
-            <li><a href="MOVEREC-Using-Discern-Explorer.html">MOVEREC( )</a></li>
-            <li><a href="MOVERECLIST-Using-Discern-Explorer.html">MOVERECLIST</a></li>
-            <li><a href="MOVESTRING-Using-Discern-Explorer.html">MOVESTRING( )</a></li>
-            <li><a href="NEGATE-Using-Discern-Explorer.html">NEGATE( )</a></li>
-            <li><a href="NOPATSTRING-Using-Discern-Explorer.html">NOPATSTRING</a></li>
-            <li><a href="NORDBBIND-Using-Discern-Explorer.html">NORDBBIND</a></li>
-            <li><a href="NOTRIM-Using-Discern-Explorer.html">NOTRIM( )</a></li>
-            <li><a href="NTILE-Using-Discern-Explorer.html">NTILE</a></li>
-            <li><a href="NULL-Using-Discern-Explorer.html">NULL</a></li>
-            <li><a href="NULLCHECK-Using-Discern-Explorer.html">NULLCHECK( )</a></li>
-            <li><a href="NULLFMT-Using-Discern-Explorer.html">NULLFMT</a></li>
-            <li><a href="NULLIND-Using-Discern-Explorer.html">NULLIND( )</a></li>
-            <li><a href="NULLTERM-Using-Discern-Explorer.html">NULLTERM( )</a></li>
-            <li><a href="NULLVAL-Using-Discern-Explorer.html">NULLVAL( )</a></li>
-            <li><a href="OPERATOR-Using-Discern-Explorer.html">OPERATOR( )</a></li>
-            <li><a href="ORDERDIR-Using-Discern-Explorer.html">ORDERDIR</a></li>
-            <li><a href="OUTERJOIN-Using-Discern-Explorer.html">OUTERJOIN( )</a></li>
-            <li><a href="PARAMETER-Using-Discern-Explorer.html">PARAMETER</a></li>
-            <li><a href="PARAMETER2-Using-Discern-Explorer.html">PARAMETER2</a></li>
-            <li><a href="PARSER-Using-Discern-Explorer.html">PARSER</a></li>
-            <li><a href="PATSTRING-Using-Discern-Explorer.html">PATSTRING</a></li>
-            <li><a href="PERCENT-Using-Discern-Explorer.html">PERCENT</a></li>
-            <li><a href="PERCENT_RANK-Using-Discern-Explorer.html">PERCENT_RANK</a></li>
-            <li><a href="PERCENTILE-Using-Discern-Explorer.html">PERCENTILE</a></li>
-            <li><a href="PERCENTILE_CONT-Using-Discern-Explorer.html">PERCENTILE_CONT</a></li>
-            <li><a href="PERCENTILE_DISC-Using-Discern-Explorer.html">PERCENTILE_DISC</a></li>
-            <li><a href="PIECE-Using-Discern-Explorer.html">PIECE</a></li>
-            <li><a href="PROXYUSER-Using-Discern-Explorer.html">PROXYUSER</a></li>
-            <li><a href="RAND-Using-Discern-Explorer.html">RAND</a></li>
-            <li><a href="RANK-Using-Discern-Explorer.html">RANK</a></li>
-            <li><a href="RDBBIND-Using-Discern-Explorer.html">RDBBIND</a></li>
-            <li><a href="RECTRAVERSE-Using-Discern-Explorer.html">RECTRAVERSE</a></li>
-            <li><a href="REFLECT-Using-Discern-Explorer.html">REFLECT</a></li>
-            <li><a href="REMOVE-Using-Discern-Explorer.html">REMOVE</a></li>
-            <li><a href="RENAMEREC-Using-Discern-Explorer.html">RENAMEREC( )</a></li>
-            <li><a href="REPLACE-Using-Discern-Explorer.html">REPLACE</a></li>
-            <li><a href="REPORTINFO-Using-Discern-Explorer.html">REPORTINFO</a></li>
-            <li><a href="REPORTROW-Using-Discern-Explorer.html">REPORTROW</a></li>
-            <li><a href="ROLLUP-Using-Discern-Explorer.html">ROLLUP</a></li>
-            <li><a href="ROUND-Using-Discern-Explorer.html">ROUND</a></li>
-            <li><a href="ROW_NUMBER-Using-Discern-Explorer.html">ROW_NUMBER</a></li>
-            <li><a href="SELECTIVITY-Using-Discern-Explorer.html">SELECTIVITY</a></li>
-            <li><a href="SEQ-Using-Discern-Explorer.html">SEQ</a></li>
-            <li><a href="SIZE-Using-Discern-Explorer.html">SIZE</a></li>
-            <li><a href="SORT-Using-Discern-Explorer.html">SORT</a></li>
-            <li><a href="SORTSEARCH-Using-Discern-Explorer.html">SORTSEARCH</a></li>
-            <li><a href="SOUND-Using-Discern-Explorer.html">SOUND</a></li>
-            <li><a href="SOUNDEX-Using-Discern-Explorer.html">SOUNDEX</a></li>
-            <li><a href="SQLPASSTHRU-Using-Discern-Explorer.html">SQLPASSTHRU</a></li>
-            <li><a href="STDDEV-Using-Discern-Explorer.html">STDDEV</a></li>
-            <li><a href="SUBSTRING-Using-Discern-Explorer.html">SUBSTRING</a></li>
-            <li><a href="SUM-Using-Discern-Explorer.html">SUM</a></li>
-            <li><a href="TABLEREF-Using-Discern-Explorer.html">TABLEREF</a></li>
-            <li><a href="TDBEXECUTE-Using-Discern-Explorer.html">TDBEXECUTE</a></li>
-            <li><a href="TEXT-Using-Discern-Explorer.html">TEXT</a></li>
-            <li><a href="TEXTLEN-Using-Discern-Explorer.html">TEXTLEN</a></li>
-            <li><a href="TIMESTAMPDIFF-Using-Discern-Explorer.html">TIMESTAMPDIFF( )</a></li>
-            <li><a href="TRACE-Using-Discern-Explorer.html">TRACE</a></li>
-            <li><a href="TRIM-Using-Discern-Explorer.html">TRIM</a></li>
-            <li><a href="TRIMBIND-Using-Discern-Explorer.html">TRIMBIND</a></li>
-            <li><a href="TYPE-Using-Discern-Explorer.html">TYPE( )</a></li>
-            <li><a href="VALIDATE-Using-Discern-Explorer.html">VALIDATE</a></li>
-            <li><a href="VALUE-Using-Discern-Explorer.html">VALUE</a></li>
-            <li><a href="VARIANCE-Using-Discern-Explorer.html">VARIANCE</a></li>
-            <li><a href="WEEKDAY-Using-Discern-Explorer.html">WEEKDAY</a></li>
-            <li><a href="WTMODCHECK-Using-Discern-Explorer.html">WTMODCHECK</a></li>
-            <li><a href="YEAR-Using-Discern-Explorer.html">YEAR</a></li>
-        </ul>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+        <span class="doc-nav-sep">|</span>
+        <a href="index.html">All Functions &amp; Commands</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
     </div>
+  </header>
 
-    <script>
-        function filterFunctions() {
-            // Get input element and filter value
-            let input = document.getElementById('searchInput');
-            let filter = input.value.toUpperCase();
+  <main class="index-shell">
+    <section class="index-hero">
+      <span class="doc-badge">Discern Explorer</span>
+      <h1>Function Reference</h1>
+      <p>Searchable reference of Discern Explorer CCL functions.</p>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Filter 229 entries by name..." autocomplete="off" autofocus>
+        <span id="searchCount" class="search-count">229 items</span>
+      </div>
+    </section>
 
-            // Get list and list items
-            let ul = document.getElementById("functionList");
-            let li = ul.getElementsByTagName('li');
+    <ul id="functionList" class="index-grid">
+        <li><a href="HHFUNCTIONS-Using-Discern-Explorer.html">FUNCTIONS</a></li>
+        <li><a href="METASYMBOLS-Using-Discern-Explorer.html">METASYMBOLS</a></li>
+        <li><a href="ABS-Using-Discern-Explorer.html">ABS</a></li>
+        <li><a href="AESDECRYPT-Using-Discern-Explorer.html">AESDECRYPT</a></li>
+        <li><a href="AESDECRYPTFILE-Using-Discern-Explorer.html">AESDECRYPTFILE</a></li>
+        <li><a href="AESENCRYPT-Using-Discern-Explorer.html">AESENCRYPT</a></li>
+        <li><a href="AESENCRYPTFILE-Using-Discern-Explorer.html">AESENCRYPTFILE</a></li>
+        <li><a href="ALTER-Using-Discern-Explorer.html">ALTER</a></li>
+        <li><a href="ALTER2-Using-Discern-Explorer.html">ALTER2</a></li>
+        <li><a href="ALTER3-Using-Discern-Explorer.html">ALTER3</a></li>
+        <li><a href="ALTERLIST-Using-Discern-Explorer.html">ALTERLIST</a></li>
+        <li><a href="ARRAYJOIN-Using-Discern-Explorer.html">ARRAYJOIN</a></li>
+        <li><a href="ARRAYSPLIT-Using-Discern-Explorer.html">ARRAYSPLIT</a></li>
+        <li><a href="ASIS-Using-Discern-Explorer.html">ASIS</a></li>
+        <li><a href="ASSIGN-Using-Discern-Explorer.html">ASSIGN</a></li>
+        <li><a href="ASSIGN2-Using-Discern-Explorer.html">ASSIGN2</a></li>
+        <li><a href="ASSIGN3-Using-Discern-Explorer.html">ASSIGN3</a></li>
+        <li><a href="AVG-Using-Discern-Explorer.html">AVG</a></li>
+        <li><a href="BAND-Using-Discern-Explorer.html">BAND</a></li>
+        <li><a href="BLOBGET-Using-Discern-Explorer.html">BLOBGET</a></li>
+        <li><a href="BLOBGETLEN-Using-Discern-Explorer.html">BLOBGETLEN</a></li>
+        <li><a href="BNOT-Using-Discern-Explorer.html">BNOT</a></li>
+        <li><a href="BOR-Using-Discern-Explorer.html">BOR</a></li>
+        <li><a href="BSHIFT-Using-Discern-Explorer.html">BSHIFT</a></li>
+        <li><a href="BTEST-Using-Discern-Explorer.html">BTEST</a></li>
+        <li><a href="BUILD-Using-Discern-Explorer.html">BUILD</a></li>
+        <li><a href="BUILD2-Using-Discern-Explorer.html">BUILD2</a></li>
+        <li><a href="BUILD2CHK-Using-Discern-Explorer.html">BUILD2CHK( )</a></li>
+        <li><a href="BUILD3-Using-Discern-Explorer.html">BUILD3</a></li>
+        <li><a href="BXOR-Using-Discern-Explorer.html">BXOR</a></li>
+        <li><a href="CALCPOS-Using-Discern-Explorer.html">CALCPOS</a></li>
+        <li><a href="CALLPRG-Using-Discern-Explorer.html">CALLPRG</a></li>
+        <li><a href="CALLR-Using-Discern-Explorer.html">CALLR</a></li>
+        <li><a href="CCLIO-Using-Discern-Explorer.html">CCLIO( )</a></li>
+        <li><a href="CCLFMT-Using-Discern-Explorer.html">CCLFMT</a></li>
+        <li><a href="CCLREGEXP-Using-Discern-Explorer.html">CCLREGEXP</a></li>
+        <li><a href="CCLTIMER-Using-Discern-Explorer.html">CCLTIMER( )</a></li>
+        <li><a href="CEIL-Using-Discern-Explorer.html">CEIL</a></li>
+        <li><a href="CHAR-Using-Discern-Explorer.html">CHAR</a></li>
+        <li><a href="CHECK-Using-Discern-Explorer.html">CHECK</a></li>
+        <li><a href="CHECKDIC-Using-Discern-Explorer.html">CHECKDIC( )</a></li>
+        <li><a href="CHECKFUN-Using-Discern-Explorer.html">CHECKFUN</a></li>
+        <li><a href="CHECKPRG-Using-Discern-Explorer.html">CHECKPRG</a></li>
+        <li><a href="CHECKQUEUE-Using-Discern-Explorer.html">CHECKQUEUE</a></li>
+        <li><a href="CLASS-Using-Discern-Explorer.html">CLASS</a></li>
+        <li><a href="CLASSREF-Using-Discern-Explorer.html">CLASSREF</a></li>
+        <li><a href="CNVTACC-Using-Discern-Explorer.html">CNVTACC</a></li>
+        <li><a href="CNVTAGE-Using-Discern-Explorer.html">CNVTAGE</a></li>
+        <li><a href="CNVTAGE2-Using-Discern-Explorer.html">CNVTAGE2</a></li>
+        <li><a href="CNVTAGEDATETIME-Using-Discern-Explorer.html">CNVTAGEDATETIME</a></li>
+        <li><a href="CNVTALIAS-Using-Discern-Explorer.html">CNVTALIAS</a></li>
+        <li><a href="CNVTALPHANUM-Using-Discern-Explorer.html">CNVTALPHANUM</a></li>
+        <li><a href="CNVTBOOL-Using-Discern-Explorer.html">CNVTBOOL( )</a></li>
+        <li><a href="CNVTB10B16-Using-Discern-Explorer.html">CNVTB10B16</a></li>
+        <li><a href="CNVTB10B36-Using-Discern-Explorer.html">CNVTB10B36</a></li>
+        <li><a href="CNVTB16B10-Using-Discern-Explorer.html">CNVTB16B10</a></li>
+        <li><a href="CNVTB36B10-Using-Discern-Explorer.html">CNVTB36B10</a></li>
+        <li><a href="CNVTCAP-Using-Discern-Explorer.html">CNVTCAP</a></li>
+        <li><a href="CNVTDATE-Using-Discern-Explorer.html">CNVTDATE</a></li>
+        <li><a href="CNVTDATE2-Using-Discern-Explorer.html">CNVTDATE2</a></li>
+        <li><a href="CNVTDATETIME-Using-Discern-Explorer.html">CNVTDATETIME</a></li>
+        <li><a href="CNVTDATETIME2-Using-Discern-Explorer.html">CNVTDATETIME2</a></li>
+        <li><a href="CNVTDATETIMERDB-Using-Discern-Explorer.html">CNVTDATETIMERDB</a></li>
+        <li><a href="CNVTDATETIMEUTC-Using-Discern-Explorer.html">CNVTDATETIMEUTC</a></li>
+        <li><a href="CNVTDATETIMEUTC2-Using-Discern-Explorer.html">CNVTDATETIMEUTC2</a></li>
+        <li><a href="CNVTDATETIMEUTC3-Using-Discern-Explorer.html">CNVTDATETIMEUTC3</a></li>
+        <li><a href="CNVTHEXRAW-Using-Discern-Explorer.html">CNVTHEXRAW</a></li>
+        <li><a href="CNVTINT-Using-Discern-Explorer.html">CNVTINT</a></li>
+        <li><a href="CNVTJSONTOREC-Using-Discern-Explorer.html">CNVTJSONTOREC( )</a></li>
+        <li><a href="CNVTLOOKAHEAD-Using-Discern-Explorer.html">CNVTLOOKAHEAD</a></li>
+        <li><a href="CNVTLOOKBEHIND-Using-Discern-Explorer.html">CNVTLOOKBEHIND</a></li>
+        <li><a href="CNVTLONG-Using-Discern-Explorer.html">CNVTLONG</a></li>
+        <li><a href="CNVTLOWER-Using-Discern-Explorer.html">CNVTLOWER</a></li>
+        <li><a href="CNVTMIN-Using-Discern-Explorer.html">CNVTMIN</a></li>
+        <li><a href="CNVTMIN2-Using-Discern-Explorer.html">CNVTMIN2</a></li>
+        <li><a href="CNVTNLS-Using-Discern-Explorer.html">CNVTNLS( )</a></li>
+        <li><a href="CNVTNLSSORT-Using-Discern-Explorer.html">CNVTNLSSORT( )</a></li>
+        <li><a href="CNVTPHONE-Using-Discern-Explorer.html">CNVTPHONE( )</a></li>
+        <li><a href="CNVTRAWHEX-Using-Discern-Explorer.html">CNVTRAWHEX( )</a></li>
+        <li><a href="CNVTREAL-Using-Discern-Explorer.html">CNVTREAL( )</a></li>
+        <li><a href="CNVTRECTOJSON-Using-Discern-Explorer.html">CNVTRECTOJSON( )</a></li>
+        <li><a href="CNVTRECTOXML-Using-Discern-Explorer.html">CNVTRECTOXML( )</a></li>
+        <li><a href="CNVTSTRING-Using-Discern-Explorer.html">CNVTSTRING( )</a></li>
+        <li><a href="CNVTSTRINGCHK-Using-Discern-Explorer.html">CNVTSTRINGCHK( )</a></li>
+        <li><a href="CNVTTIME-Function-Using-Discern-Explorer.html">CNVTTIME( )</a></li>
+        <li><a href="CNVTTIME2-Using-Discern-Explorer.html">CNVTTIME2( )</a></li>
+        <li><a href="CNVTTIME3-Using-Discern-Explorer.html">CNVTTIME3( )</a></li>
+        <li><a href="CNVTTIMESTAMP-Using-Discern-Explorer.html">CNVTTIMESTAMP( )</a></li>
+        <li><a href="CNVTUPPER-Using-Discern-Explorer.html">CNVTUPPER( )</a></li>
+        <li><a href="CNVTXMLTOREC-Using-Discern-Explorer.html">CNVTXMLTOREC( )</a></li>
+        <li><a href="CONCAT-Using-Discern-Explorer.html">CONCAT( )</a></li>
+        <li><a href="COPYREC-Using-Discern-Explorer.html">COPYREC( )</a></li>
+        <li><a href="COST-Using-Discern-Explorer.html">COST( )</a></li>
+        <li><a href="COUNT-Using-Discern-Explorer.html">COUNT( )</a></li>
+        <li><a href="CUBE-Using-Discern-Explorer.html">CUBE</a></li>
+        <li><a href="CUME_DIST-Using-Discern-Explorer.html">CUME_DIST</a></li>
+        <li><a href="CURCODECOVER-Using-Discern-Explorer.html">CURCODECOVER</a></li>
+        <li><a href="CURFILE-Using-Discern-Explorer.html">CURFILE</a></li>
+        <li><a href="CURLOB-Using-Discern-Explorer.html">CURLOB</a></li>
+        <li><a href="CURLOCALE-Using-Discern-Explorer.html">CURLOCALE</a></li>
+        <li><a href="CURMEM-Using-Discern-Explorer.html">CURMEM</a></li>
+        <li><a href="CURPROG-Using-Discern-Explorer.html">CURPROG</a></li>
+        <li><a href="CURSUB-Using-Discern-Explorer.html">CURSUB</a></li>
+        <li><a href="DATEBIRTHFORMAT-Using-Discern-Explorer.html">DATEBIRTHFORMAT</a></li>
+        <li><a href="DATEDECEASEDFORMAT-Using-Discern-Explorer.html">DATEDECEASEDFORMAT</a></li>
+        <li><a href="DATETIMEADD-Using-Discern-Explorer.html">DATETIMEADD( )</a></li>
+        <li><a href="DATETIMECMP-Using-Discern-Explorer.html">DATETIMECMP( )</a></li>
+        <li><a href="DATETIMECMPUTC-Using-Discern-Explorer.html">DATETIMECMPUTC</a></li>
+        <li><a href="DATETIMEDIFF-Using-Discern-Explorer.html">DATETIMEDIFF</a></li>
+        <li><a href="DATETIMEFIND-Using-Discern-Explorer.html">DATETIMEFIND</a></li>
+        <li><a href="DATETIMEPART-Using-Discern-Explorer.html">DATETIMEPART</a></li>
+        <li><a href="DATETIMETRUNC-Using-Discern-Explorer.html">DATETIMETRUNC</a></li>
+        <li><a href="DATETIMEZONE-Using-Discern-Explorer.html">DATETIMEZONE</a></li>
+        <li><a href="DATETIMEZONEBYINDEX-Using-Discern-Explorer.html">DATETIMEZONEBYINDEX</a></li>
+        <li><a href="DATETIMEZONEBYNAME-Using-Discern-Explorer.html">DATETIMEZONEBYNAME</a></li>
+        <li><a href="DATETIMEZONEFORMAT-Using-Discern-Explorer.html">DATETIMEZONEFORMAT</a></li>
+        <li><a href="DATETIMEZONEUTC-Using-Discern-Explorer.html">DATETIMEZONEUTC</a></li>
+        <li><a href="DAY-Using-Discern-Explorer.html">DAY</a></li>
+        <li><a href="DECODE-Using-Discern-Explorer.html">DECODE</a></li>
+        <li><a href="DENSE_RANK-Using-Discern-Explorer.html">DENSE_RANK</a></li>
+        <li><a href="ERROR-Using-Discern-Explorer.html">ERROR</a></li>
+        <li><a href="EVALUATE-Using-Discern-Explorer.html">EVALUATE</a></li>
+        <li><a href="EVALUATE-2-Using-Discern-Explorer.html">EVALUATE 2</a></li>
+        <li><a href="EVEN-Using-Discern-Explorer.html">EVEN</a></li>
+        <li><a href="EXP-Using-Discern-Explorer.html">EXP</a></li>
+        <li><a href="EXPAND-Using-Discern-Explorer.html">EXPAND</a></li>
+        <li><a href="FILLSTRING-Using-Discern-Explorer.html">FILLSTRING</a></li>
+        <li><a href="FINDFILE-Using-Discern-Explorer.html">FINDFILE</a></li>
+        <li><a href="FINDSTRING-Using-Discern-Explorer.html">FINDSTRING</a></li>
+        <li><a href="FLOOR-Using-Discern-Explorer.html">FLOOR</a></li>
+        <li><a href="FORMAT-Using-Discern-Explorer.html">FORMAT</a></li>
+        <li><a href="GREATEST-Using-Discern-Explorer.html">GREATEST</a></li>
+        <li><a href="MAP-Using-Discern-Explorer.html">HASH MAP</a></li>
+        <li><a href="HOUR-Using-Discern-Explorer.html">HOUR</a></li>
+        <li><a href="ICHAR-Using-Discern-Explorer.html">ICHAR</a></li>
+        <li><a href="INITARRAY-Using-Discern-Explorer.html">INITARRAY</a></li>
+        <li><a href="ISNUMERIC-Using-Discern-Explorer.html">ISNUMERIC</a></li>
+        <li><a href="INITREC-Using-Discern-Explorer.html">INITREC</a></li>
+        <li><a href="JULIAN-Using-Discern-Explorer.html">JULIAN</a></li>
+        <li><a href="LEAST-Using-Discern-Explorer.html">LEAST</a></li>
+        <li><a href="LIST-Function-Using-Discern-Explorer.html">LIST( )</a></li>
+        <li><a href="LISTAGG-Using-Discern-Explorer.html">LISTAGG</a></li>
+        <li><a href="LOCATEVAL-Using-Discern-Explorer.html">LOCATEVAL</a></li>
+        <li><a href="LOCATEVALSORT-Using-Discern-Explorer.html">LOCATEVALSORT</a></li>
+        <li><a href="LOG-Using-Discern-Explorer.html">LOG</a></li>
+        <li><a href="LOG10-Using-Discern-Explorer.html">LOG10</a></li>
+        <li><a href="LOGICAL-Using-Discern-Explorer.html">LOGICAL</a></li>
+        <li><a href="MAP-Using-Discern-Explorer.html">MAP</a></li>
+        <li><a href="MAX-Using-Discern-Explorer.html">MAX</a></li>
+        <li><a href="MAXREC-Using-Discern-Explorer.html">MAXREC</a></li>
+        <li><a href="MAXVAL-Using-Discern-Explorer.html">MAXVAL</a></li>
+        <li><a href="MEDIAN-Using-Discern-Explorer.html">MEDIAN</a></li>
+        <li><a href="MEMALLOC-Using-Discern-Explorer.html">MEMALLOC</a></li>
+        <li><a href="MEMFREE-Using-Discern-Explorer.html">MEMFREE</a></li>
+        <li><a href="MEMREALLOC-Using-Discern-Explorer.html">MEMREALLOC</a></li>
+        <li><a href="MIN-Using-Discern-Explorer.html">MIN( )</a></li>
+        <li><a href="MINUTE-Using-Discern-Explorer.html">MINUTE</a></li>
+        <li><a href="MINVAL-Using-Discern-Explorer.html">MINVAL</a></li>
+        <li><a href="MOD-Using-Discern-Explorer.html">MOD( )</a></li>
+        <li><a href="MODIFY-Using-Discern-Explorer.html">MODIFY</a></li>
+        <li><a href="MODCHECK-Using-Discern-Explorer.html">MODCHECK</a></li>
+        <li><a href="MONTH-Using-Discern-Explorer.html">MONTH</a></li>
+        <li><a href="MOVEREC-Using-Discern-Explorer.html">MOVEREC( )</a></li>
+        <li><a href="MOVERECLIST-Using-Discern-Explorer.html">MOVERECLIST</a></li>
+        <li><a href="MOVESTRING-Using-Discern-Explorer.html">MOVESTRING( )</a></li>
+        <li><a href="NEGATE-Using-Discern-Explorer.html">NEGATE( )</a></li>
+        <li><a href="NOPATSTRING-Using-Discern-Explorer.html">NOPATSTRING</a></li>
+        <li><a href="NORDBBIND-Using-Discern-Explorer.html">NORDBBIND</a></li>
+        <li><a href="NOTRIM-Using-Discern-Explorer.html">NOTRIM( )</a></li>
+        <li><a href="NTILE-Using-Discern-Explorer.html">NTILE</a></li>
+        <li><a href="NULL-Using-Discern-Explorer.html">NULL</a></li>
+        <li><a href="NULLCHECK-Using-Discern-Explorer.html">NULLCHECK( )</a></li>
+        <li><a href="NULLFMT-Using-Discern-Explorer.html">NULLFMT</a></li>
+        <li><a href="NULLIND-Using-Discern-Explorer.html">NULLIND( )</a></li>
+        <li><a href="NULLTERM-Using-Discern-Explorer.html">NULLTERM( )</a></li>
+        <li><a href="NULLVAL-Using-Discern-Explorer.html">NULLVAL( )</a></li>
+        <li><a href="OPERATOR-Using-Discern-Explorer.html">OPERATOR( )</a></li>
+        <li><a href="ORDERDIR-Using-Discern-Explorer.html">ORDERDIR</a></li>
+        <li><a href="OUTERJOIN-Using-Discern-Explorer.html">OUTERJOIN( )</a></li>
+        <li><a href="PARAMETER-Using-Discern-Explorer.html">PARAMETER</a></li>
+        <li><a href="PARAMETER2-Using-Discern-Explorer.html">PARAMETER2</a></li>
+        <li><a href="PARSER-Using-Discern-Explorer.html">PARSER</a></li>
+        <li><a href="PATSTRING-Using-Discern-Explorer.html">PATSTRING</a></li>
+        <li><a href="PERCENT-Using-Discern-Explorer.html">PERCENT</a></li>
+        <li><a href="PERCENT_RANK-Using-Discern-Explorer.html">PERCENT_RANK</a></li>
+        <li><a href="PERCENTILE-Using-Discern-Explorer.html">PERCENTILE</a></li>
+        <li><a href="PERCENTILE_CONT-Using-Discern-Explorer.html">PERCENTILE_CONT</a></li>
+        <li><a href="PERCENTILE_DISC-Using-Discern-Explorer.html">PERCENTILE_DISC</a></li>
+        <li><a href="PIECE-Using-Discern-Explorer.html">PIECE</a></li>
+        <li><a href="PROXYUSER-Using-Discern-Explorer.html">PROXYUSER</a></li>
+        <li><a href="RAND-Using-Discern-Explorer.html">RAND</a></li>
+        <li><a href="RANK-Using-Discern-Explorer.html">RANK</a></li>
+        <li><a href="RDBBIND-Using-Discern-Explorer.html">RDBBIND</a></li>
+        <li><a href="RECTRAVERSE-Using-Discern-Explorer.html">RECTRAVERSE</a></li>
+        <li><a href="REFLECT-Using-Discern-Explorer.html">REFLECT</a></li>
+        <li><a href="REMOVE-Using-Discern-Explorer.html">REMOVE</a></li>
+        <li><a href="RENAMEREC-Using-Discern-Explorer.html">RENAMEREC( )</a></li>
+        <li><a href="REPLACE-Using-Discern-Explorer.html">REPLACE</a></li>
+        <li><a href="REPORTINFO-Using-Discern-Explorer.html">REPORTINFO</a></li>
+        <li><a href="REPORTROW-Using-Discern-Explorer.html">REPORTROW</a></li>
+        <li><a href="ROLLUP-Using-Discern-Explorer.html">ROLLUP</a></li>
+        <li><a href="ROUND-Using-Discern-Explorer.html">ROUND</a></li>
+        <li><a href="ROW_NUMBER-Using-Discern-Explorer.html">ROW_NUMBER</a></li>
+        <li><a href="SELECTIVITY-Using-Discern-Explorer.html">SELECTIVITY</a></li>
+        <li><a href="SEQ-Using-Discern-Explorer.html">SEQ</a></li>
+        <li><a href="SIZE-Using-Discern-Explorer.html">SIZE</a></li>
+        <li><a href="SORT-Using-Discern-Explorer.html">SORT</a></li>
+        <li><a href="SORTSEARCH-Using-Discern-Explorer.html">SORTSEARCH</a></li>
+        <li><a href="SOUND-Using-Discern-Explorer.html">SOUND</a></li>
+        <li><a href="SOUNDEX-Using-Discern-Explorer.html">SOUNDEX</a></li>
+        <li><a href="SQLPASSTHRU-Using-Discern-Explorer.html">SQLPASSTHRU</a></li>
+        <li><a href="STDDEV-Using-Discern-Explorer.html">STDDEV</a></li>
+        <li><a href="SUBSTRING-Using-Discern-Explorer.html">SUBSTRING</a></li>
+        <li><a href="SUM-Using-Discern-Explorer.html">SUM</a></li>
+        <li><a href="TABLEREF-Using-Discern-Explorer.html">TABLEREF</a></li>
+        <li><a href="TDBEXECUTE-Using-Discern-Explorer.html">TDBEXECUTE</a></li>
+        <li><a href="TEXT-Using-Discern-Explorer.html">TEXT</a></li>
+        <li><a href="TEXTLEN-Using-Discern-Explorer.html">TEXTLEN</a></li>
+        <li><a href="TIMESTAMPDIFF-Using-Discern-Explorer.html">TIMESTAMPDIFF( )</a></li>
+        <li><a href="TRACE-Using-Discern-Explorer.html">TRACE</a></li>
+        <li><a href="TRIM-Using-Discern-Explorer.html">TRIM</a></li>
+        <li><a href="TRIMBIND-Using-Discern-Explorer.html">TRIMBIND</a></li>
+        <li><a href="TYPE-Using-Discern-Explorer.html">TYPE( )</a></li>
+        <li><a href="VALIDATE-Using-Discern-Explorer.html">VALIDATE</a></li>
+        <li><a href="VALUE-Using-Discern-Explorer.html">VALUE</a></li>
+        <li><a href="VARIANCE-Using-Discern-Explorer.html">VARIANCE</a></li>
+        <li><a href="WEEKDAY-Using-Discern-Explorer.html">WEEKDAY</a></li>
+        <li><a href="WTMODCHECK-Using-Discern-Explorer.html">WTMODCHECK</a></li>
+        <li><a href="YEAR-Using-Discern-Explorer.html">YEAR</a></li>
+    </ul>
+  </main>
 
-            // Loop through all list items, and hide those who don't match the search query
-            for (let i = 0; i < li.length; i++) {
-                let a = li[i].getElementsByTagName("a")[0];
-                let txtValue = a.textContent || a.innerText;
-                if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                    li[i].style.display = "";
-                } else {
-                    li[i].style.display = "none";
-                }
-            }
-        }
-    </script>
-
+  <script>
+    (function () {
+      const input = document.getElementById("searchInput");
+      const countEl = document.getElementById("searchCount");
+      const items = Array.from(document.querySelectorAll("#functionList li"));
+      input.addEventListener("input", function () {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach(function (li) {
+          const match = !q || li.textContent.toLowerCase().includes(q);
+          li.style.display = match ? "" : "none";
+          if (match) shown++;
+        });
+        countEl.textContent = shown + (shown === 1 ? " item" : " items");
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1,139 +1,38 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CALCPOS Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALCPOS — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CALCPOS+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The CALCPOS () function returns the DIO position command for the integer metasymbols <strong>horizontal </strong>and <strong>vertical</strong>.</p><h2 id="CALCPOSUsingDiscernExplorer-Syntax">Syntax</h2><div class="code panel pdl conf-macro output-block" data-hasbody="true" data-macro-name="code" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">CALCPOS(horizontal, vertical)</pre>
-</div></div><h2 id="CALCPOSUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>horizontal</em><br>Any whole number that represents the horizontal DIO position.</br></p><p><em>vertical</em><br/>Any whole number that represents the vertical DIO position.</p><h2 id="CALCPOSUsingDiscernExplorer-Examples">Examples</h2><p>In the below example, the final printed result is {POS/12/9}.</p><div class="code panel pdl conf-macro output-block" data-hasbody="true" data-macro-name="code" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SMG_VARX = 5
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CALCPOS</h1>
+      </header>
+      <div class="doc-content">
+<p>The CALCPOS () function returns the DIO position command for the integer metasymbols <strong>horizontal </strong>and <strong>vertical</strong>.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALCPOS(horizontal, vertical)</code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">horizontal</div><p>Any whole number that represents the horizontal DIO position.</p></div><div class="metasymbol"><div class="metasymbol-name">vertical</div><p>Any whole number that represents the vertical DIO position.</p></div><h2 id="examples">Examples</h2><p>In the below example, the final printed result is {POS/12/9}.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">SMG_VARX = 5
 SMG_VARY = 6
-CALL PRINT(CALCPOS(7 + SMG_VARX, 3 + SMG_VARY))</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 542, "requestCorrelationId": "95da62319d66e205"}</span>
+CALL PRINT(CALCPOS(7 + SMG_VARX, 3 + SMG_VARY))</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

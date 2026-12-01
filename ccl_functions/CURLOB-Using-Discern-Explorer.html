@@ -1,124 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CURLOB Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CURLOB — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CURLOB+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p><br/></p><p>CURLOB allows you to pass a BLOB or CLOB parameter to a PLSQL function. It returns the expression but if it is used as bind parameter to PLSQL function, it binds the expression based on the mode.</p><p>CURLOB was introduced in version 8.10.0 of <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span>.</p><h2 id="CURLOBUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CURLOB(expression, mode)</pre>
-</div></div><h2 id="CURLOBUsingDiscernExplorer-Metasymbol">Metasymbol</h2><p><em>expression</em><br/>A BLOB or CLOB expression.</p><p><em>mode</em></p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/></colgroup><tbody><tr><th class="confluenceTh"><p>Mode</p></th><th class="confluenceTh"><p>Description</p></th></tr><tr><td class="confluenceTd"><p>1</p></td><td class="confluenceTd"><p>Pass as char</p></td></tr><tr><td class="confluenceTd"><p>2</p></td><td class="confluenceTd"><p>Pass as raw</p></td></tr><tr><td class="confluenceTd"><p>3</p></td><td class="confluenceTd"><p>Pass as longchar</p></td></tr><tr><td class="confluenceTd"><p>4</p></td><td class="confluenceTd"><p>Pass as longrawchar</p></td></tr></tbody></table></div><h2 id="CURLOBUsingDiscernExplorer-Examples">Examples</h2><p>The following example uses CURLOB().</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program ccl_curlob_exam go
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CURLOB</h1>
+      </header>
+      <div class="doc-content">
+<p><br/></p><p>CURLOB allows you to pass a BLOB or CLOB parameter to a PLSQL function. It returns the expression but if it is used as bind parameter to PLSQL function, it binds the expression based on the mode.</p><p>CURLOB was introduced in version 8.10.0 of Discern Explorer.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CURLOB(expression, mode)</code></pre></div><h2 id="metasymbol">Metasymbol</h2><div class="metasymbol"><div class="metasymbol-name">expression</div><p>A BLOB or CLOB expression.</p></div><p><em>mode</em></p><div><table><thead><tr><th><p>Mode</p></th><th><p>Description</p></th></tr></thead><tbody><tr><td><p>1</p></td><td><p>Pass as char</p></td></tr><tr><td><p>2</p></td><td><p>Pass as raw</p></td></tr><tr><td><p>3</p></td><td><p>Pass as longchar</p></td></tr><tr><td><p>4</p></td><td><p>Pass as longrawchar</p></td></tr></tbody></table></div><h2 id="examples">Examples</h2><p>The following example uses CURLOB().</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program ccl_curlob_exam go
 create program ccl_curlob_exam 
 record rec1 (
   1 blob = gvc )
@@ -132,21 +42,9 @@ select into 'NOFORMS' hash(toraw(curlob(rec1-&gt;blob,4)),2) from dual
 
 select into 'NOFORMS' hash(curlob(rec1-&gt;blob,4),2) from dual
 
-end go
-</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 599, "requestCorrelationId": "78d811e363133e29"}</span>
+end go</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

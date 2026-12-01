@@ -1,130 +1,37 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CNVTALPHANUM Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNVTALPHANUM — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CNVTALPHANUM+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The CNVTALPHANUM( ) function allows you to return a string stripped of nonalphanumeric characters. Only alphanumeric characters are retained; any special characters are removed.</p><h2 id="CNVTALPHANUMUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CNVTALPHANUM(expression &gt;[,mode])</pre>
-</div></div><h2 id="CNVTALPHANUMUsingDiscernExplorer-Metasymbol">Metasymbol</h2><p><em>expression</em><br>A value of character data type.</br></p><p><em>mode</em><br/>An integer value representing the bitwise BOR of the following:</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col style="width: 69.0px;"/><col style="width: 293.0px;"/><col style="width: 424.0px;"/></colgroup><tbody><tr><th class="confluenceTh"><p>Integer</p></th><th class="confluenceTh"><p>Description</p></th><th class="confluenceTh"><p>Value Range</p></th></tr><tr><td class="confluenceTd"><p>1</p></td><td class="confluenceTd"><p>Keep number</p></td><td class="confluenceTd"><p>0 through 9</p></td></tr><tr><td class="confluenceTd"><p>2</p></td><td class="confluenceTd"><p>Keep alpha with multinational characters</p></td><td class="confluenceTd"><p>a through z <br class="atl-forced-newline"/>A through Z <br class="atl-forced-newline"/>multinational characters with ASCII ordinal values &gt;=128</p></td></tr><tr><td class="confluenceTd"><p>4</p></td><td class="confluenceTd"><p>Keep punctuation</p></td><td class="confluenceTd"><p>+ - . ,</p></td></tr><tr><td class="confluenceTd"><p>8</p></td><td class="confluenceTd"><p>Keep all punctuation</p></td><td class="confluenceTd"><div class="content-wrapper"><pre class="conf-macro output-block" data-hasbody="true" data-macro-name="noformat">! through / 
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CNVTALPHANUM</h1>
+      </header>
+      <div class="doc-content">
+<p>The CNVTALPHANUM( ) function allows you to return a string stripped of nonalphanumeric characters. Only alphanumeric characters are retained; any special characters are removed.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CNVTALPHANUM(expression &gt;[,mode])</code></pre></div><h2 id="metasymbol">Metasymbol</h2><div class="metasymbol"><div class="metasymbol-name">expression</div><p>A value of character data type.</p></div><div class="metasymbol"><div class="metasymbol-name">mode</div><p>An integer value representing the bitwise BOR of the following:</p></div><div><table><thead><tr><th><p>Integer</p></th><th><p>Description</p></th><th><p>Value Range</p></th></tr></thead><tbody><tr><td><p>1</p></td><td><p>Keep number</p></td><td><p>0 through 9</p></td></tr><tr><td><p>2</p></td><td><p>Keep alpha with multinational characters</p></td><td><p>a through z <br/>A through Z <br/>multinational characters with ASCII ordinal values &gt;=128</p></td></tr><tr><td><p>4</p></td><td><p>Keep punctuation</p></td><td><p>+ - . ,</p></td></tr><tr><td><p>8</p></td><td><p>Keep all punctuation</p></td><td><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">! through / 
 : through @ 
-[ through `</pre></div></td></tr><tr><td class="confluenceTd"><p>16</p></td><td class="confluenceTd"><p>Keep pattern matching characters</p></td><td class="confluenceTd"><p>* ?</p></td></tr><tr><td class="confluenceTd"><p>32</p></td><td class="confluenceTd"><p>Keep pattern matching character</p></td><td class="confluenceTd"><p>\</p></td></tr><tr><td class="confluenceTd"><p>64</p></td><td class="confluenceTd"><p>Keep alpha without multinational characters</p></td><td class="confluenceTd"><p>a through z <br class="atl-forced-newline"/>A through Z <br class="atl-forced-newline"/>but not multinational characters with ASCII ordinal values &gt;=128</p></td></tr></tbody></table></div><p>If not specified, the mode defaults to 3. The bitwise BOR of the mode value results in keeping those options. For example:</p><pre class="conf-macro output-block" data-hasbody="true" data-macro-name="noformat">3, the bitwise BOR of 1 and 2 retains number and alpha.
-7, the bitwise BOR of 1, 2, and 4 retains (+|-|.|,) number and alpha.</pre><h2 id="CNVTALPHANUMUsingDiscernExplorer-Examples">Examples</h2><pre class="conf-macro output-block" data-hasbody="true" data-macro-name="noformat">In this example, A is set to "ABCDEF01200".</pre><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>A = CNVTALPHANUM("ABC-DEF-012-00")</pre>
-</div></div><pre class="conf-macro output-block" data-hasbody="true" data-macro-name="noformat">In this example, A is set to "OBrien".</pre><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>A = CNVTALPHANUM("O'Brien")</pre>
-</div></div><pre class="conf-macro output-block" data-hasbody="true" data-macro-name="noformat">In this example, the Call Echo( ) command displays the following information:
+[ through `</code></pre></div></td></tr><tr><td><p>16</p></td><td><p>Keep pattern matching characters</p></td><td><p>* ?</p></td></tr><tr><td><p>32</p></td><td><p>Keep pattern matching character</p></td><td><p>\</p></td></tr><tr><td><p>64</p></td><td><p>Keep alpha without multinational characters</p></td><td><p>a through z <br/>A through Z <br/>but not multinational characters with ASCII ordinal values &gt;=128</p></td></tr></tbody></table></div><p>If not specified, the mode defaults to 3. The bitwise BOR of the mode value results in keeping those options. For example:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">3, the bitwise BOR of 1 and 2 retains number and alpha.
+7, the bitwise BOR of 1, 2, and 4 retains (+|-|.|,) number and alpha.</code></pre></div><h2 id="examples">Examples</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">In this example, A is set to "ABCDEF01200".</code></pre></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">A = CNVTALPHANUM("ABC-DEF-012-00")</code></pre></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">In this example, A is set to "OBrien".</code></pre></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">A = CNVTALPHANUM("O'Brien")</code></pre></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">In this example, the Call Echo( ) command displays the following information:
 1=12345678
 2=AbcDef
 3=12345678AbcDef
@@ -139,24 +46,12 @@
 12=$+-,.
 13=$+-123,456.78
 14=$+-,.AbcDef
-15=$+-123,456.78AbcDef</pre><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>set x1 = "$+-123,456.78AbcDef"
+15=$+-123,456.78AbcDef</code></pre></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">set x1 = "$+-123,456.78AbcDef"
 for (num= 1 to 15)
 call echo(build(num,"=",cnvtalphanum(x1,num)))
-endfor</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 547, "requestCorrelationId": "f642f6a1193d773a"}</span>
+endfor</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

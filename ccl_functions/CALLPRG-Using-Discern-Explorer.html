@@ -1,123 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CALLPRG Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALLPRG — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CALLPRG+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>CALLPRG( ) executes a <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> (CCL) program and returns the RETURN() statement from the called program. The DECLARE command can be used to define the return data type. By default, the return data type is integer.</p><h2 id="CALLPRGUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CALLPRG(program_name[,parameter])</pre>
-</div></div><h2 id="CALLPRGUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>Program_name</em><br>The name of the program object to call. Program_name is passed as a name, string, or variable enclosed in the VALUE() function.</br></p><p><em>Parameter</em><br/>A value that is used as parameters in the called program.</p><h2 id="CALLPRGUsingDiscernExplorer-Examples">Examples</h2><p>In the below example, TOTAL is set to 22.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>DROP PROGRAM TEST:DBA GO
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CALLPRG</h1>
+      </header>
+      <div class="doc-content">
+<p>CALLPRG( ) executes a Discern Explorer (CCL) program and returns the RETURN() statement from the called program. The DECLARE command can be used to define the return data type. By default, the return data type is integer.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALLPRG(program_name[,parameter])</code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">Program_name</div><p>The name of the program object to call. Program_name is passed as a name, string, or variable enclosed in the VALUE() function.</p></div><div class="metasymbol"><div class="metasymbol-name">Parameter</div><p>A value that is used as parameters in the called program.</p></div><h2 id="examples">Examples</h2><p>In the below example, TOTAL is set to 22.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">DROP PROGRAM TEST:DBA GO
 CREATE PROGRAM TEST:DBA
 
 SET TOTAL = CALLPRG(TEST2,2) + 10
@@ -126,10 +37,7 @@ END GO
 DROP PROGRAM TEST2:DBA GO
 CREATE PROGRAM TEST2:DBA
 RETURN( 10 + $1)
-END GO
-</pre>
-</div></div><p>The below example uses the DECLARE command to set the return data type to VC, and passes a program_name, string, and variable enclosed in the VALUE() function to the CALLPRG() function.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program ccl_test_callprg go
+END GO</code></pre></div><p>The below example uses the DECLARE command to set the return data type to VC, and passes a program_name, string, and variable enclosed in the VALUE() function to the CALLPRG() function.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program ccl_test_callprg go
 create program ccl_test_callprg
 
 declare ccl_test_callprg2() = vc  with protect ;declare return type for ccl_test_callprg2 as vc
@@ -160,20 +68,9 @@ detail
     username = p.username
 with nocounter
 return(username)
-END GO</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 528, "requestCorrelationId": "d6316a0aba084e62"}</span>
+END GO</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

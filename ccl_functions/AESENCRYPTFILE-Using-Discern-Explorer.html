@@ -1,144 +1,43 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>AESENCRYPTFILE Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AESENCRYPTFILE — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/AESENCRYPTFILE+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The AESENCRYPTFILE( ) function allows you to create an encrypted file using Advanced Encryption Standard (AES). The AESDECRYPTFILE() function can be used to decrypt a file that was encrypted using AESENCRYPTFILE().</p><h2 id="AESENCRYPTFILEUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>AESENCRYPTFILE(aeskeyid, infile, outfile, password [,mode])</pre>
-</div></div><h2 id="AESENCRYPTFILEUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><code><em>aeskeyid</em></code><br>Integer value in the range of 1 - 5</br></p><p><code><em>infile</em></code><br/>Name of file to encrypt</p><p><code><em>outfile</em></code><br/>Name of encrypted file to create</p><p><code><em>password</em></code><br/>nonblank password or blank password</p><p><code><em>mode</em></code><br/>Integer value - Limited to 0 (for base 10) or 1 (for base 16)</p><h2 id="AESENCRYPTFILEUsingDiscernExplorer-Examples">Examples</h2><p>The following example creates a file named CCL_TEST.DAT using a SELECT INTO command. The AESENCRYPTFILE() function is then used to create file named CCL_ENCRYPT.DAT that contains the encrypted data from the CCL_TEST.DAT file. The AESDECRYPTFILE() function is then used to create a file named CCL_DECRYPT.DAT that contains the decrypted data from the CCL_ENCRYPT.DAT file.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>SELECT INTO CCL_TEST
-	P.PERSON_ID,
-	NAME = SUBSTRING(1,40,P.NAME_FULL_FORMATTED)
-FROM PERSON P	
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>AESENCRYPTFILE</h1>
+      </header>
+      <div class="doc-content">
+<p>The AESENCRYPTFILE( ) function allows you to create an encrypted file using Advanced Encryption Standard (AES). The AESDECRYPTFILE() function can be used to decrypt a file that was encrypted using AESENCRYPTFILE().</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">AESENCRYPTFILE(aeskeyid, infile, outfile, password [,mode])</code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">aeskeyid</div><p>Integer value in the range of 1 - 5</p></div><div class="metasymbol"><div class="metasymbol-name">infile</div><p>Name of file to encrypt</p></div><div class="metasymbol"><div class="metasymbol-name">outfile</div><p>Name of encrypted file to create</p></div><div class="metasymbol"><div class="metasymbol-name">password</div><p>nonblank password or blank password</p></div><div class="metasymbol"><div class="metasymbol-name">mode</div><p>Integer value - Limited to 0 (for base 10) or 1 (for base 16)</p></div><h2 id="examples">Examples</h2><p>The following example creates a file named CCL_TEST.DAT using a SELECT INTO command. The AESENCRYPTFILE() function is then used to create file named CCL_ENCRYPT.DAT that contains the encrypted data from the CCL_TEST.DAT file. The AESDECRYPTFILE() function is then used to create a file named CCL_DECRYPT.DAT that contains the decrypted data from the CCL_ENCRYPT.DAT file.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">SELECT INTO CCL_TEST
+    P.PERSON_ID,
+    NAME = SUBSTRING(1,40,P.NAME_FULL_FORMATTED)
+FROM PERSON P    
 WITH FORMAT, MAXREC = 10
 
 SET STAT = AESENCRYPTFILE(1,"CCL_TEST.DAT","CCL_ENCRYPT.DAT","PWD",0)
-SET STAT = AESDECRYPTFILE(1,"CCL_ENCRYPT.DAT","CCL_DECRYPT.DAT","PWD",0)</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 533, "requestCorrelationId": "e90e3bcad460c58d"}</span>
+SET STAT = AESDECRYPTFILE(1,"CCL_ENCRYPT.DAT","CCL_DECRYPT.DAT","PWD",0)</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

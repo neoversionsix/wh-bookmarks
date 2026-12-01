@@ -1,124 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CALL CENTER Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALL CENTER — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CALL+CENTER+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The CALL CENTER command centers a textual expression in a beginning and ending column in the Report Page row. CALL CENTER can be used only in the Reportwriter section of a program, and is intended for use when creating plain text output. See CENTER Using <em>Discern Explorer</em> for information about centering in DIO.</p><h2 id="CALLCENTERUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CALL CENTER(expression,begin_col,end_col)</pre>
-</div></div><h2 id="CALLCENTERUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>Begin_col</em><br>The beginning column number (from 1 to 80 for 80-column mode, and from 1 to 132 for 132-column mode) on the screen where the reverse-video box, scroll window, line, box, or text is displayed.</br></p><p><em>End_col</em><br/>The ending column number (from 1 to 80 for 80-column mode, and from 1 to 132 for 132-column mode) on the screen where the scroll window or box is displayed.</p><p><em>Expression</em><br/>An expression is the highest-level metasymbol among constants, field names, variables, and so on. The following expressions are valid:</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>alias.field_name
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CALL CENTER</h1>
+      </header>
+      <div class="doc-content">
+<p>The CALL CENTER command centers a textual expression in a beginning and ending column in the Report Page row. CALL CENTER can be used only in the Reportwriter section of a program, and is intended for use when creating plain text output. See CENTER Using <em>Discern Explorer</em> for information about centering in DIO.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALL CENTER(expression,begin_col,end_col)</code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">Begin_col</div><p>The beginning column number (from 1 to 80 for 80-column mode, and from 1 to 132 for 132-column mode) on the screen where the reverse-video box, scroll window, line, box, or text is displayed.</p></div><div class="metasymbol"><div class="metasymbol-name">End_col</div><p>The ending column number (from 1 to 80 for 80-column mode, and from 1 to 132 for 132-column mode) on the screen where the scroll window or box is displayed.</p></div><div class="metasymbol"><div class="metasymbol-name">Expression</div><p>An expression is the highest-level metasymbol among constants, field names, variables, and so on. The following expressions are valid:</p></div><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">alias.field_name
 array_name [dimension]
 array_name [dimension1, dimension2]
 array_name [dimension1, dimension2, dimension3]
@@ -130,22 +40,9 @@ function(expression{,expression})
 parameter
 record_name{-&gt;field_name}
 table_name.field_name
-variable</pre>
-</div></div><div class="confluence-information-macro confluence-information-macro-information conf-macro output-block" data-hasbody="true" data-macro-name="info"><p class="title conf-macro-render">Note</p><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Square brackets are part of the array_name syntax; they do not indicate an optional part of the syntax.</p></div></div><h2 id="CALLCENTERUsingDiscernExplorer-Examples">Examples</h2><p>The following example centers the contents of the variable CURRENT_NAME on a 132-column page:</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CALL CENTER (CURRENT_NAME,1,132)</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 564, "requestCorrelationId": "7a83c3b17080c219"}</span>
+variable</code></pre></div><aside class="callout callout-info"><div class="callout-title">Note</div><div class="callout-body"><p>Square brackets are part of the array_name syntax; they do not indicate an optional part of the syntax.</p></div></aside><h2 id="examples">Examples</h2><p>The following example centers the contents of the variable CURRENT_NAME on a 132-column page:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALL CENTER (CURRENT_NAME,1,132)</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

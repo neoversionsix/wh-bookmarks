@@ -1,134 +1,43 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CCLREGEXP Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCLREGEXP — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="General Review"/><input id="hoverDescription" type="hidden" value="General Review"/><input id="finalState" type="hidden" value="false"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="General Review"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CCLREGEXP+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View published version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>CCLREGEXP( ) provides regular expression pattern matching. <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> versions 8.13.0 and 9.01.0 introduced LIKE, FIND, and COUNT modes. <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> versions 8.17.4 and 9.05.4 resolve memory issue for FIND|COUNT mode when total size of search and pattern strings exceed 1000 characters.</p><p>CCLREGEXP( ) uses the Portable Operating System Interface (POSIX) metacharacter set for regular expression pattern matching. See the OPERATOR( ) function for a description of the POSIX metacharacter set.</p><h2 id="CCLREGEXPUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CCLREGEXP(regexp_function,regexp_record)</pre>
-</div></div><h2 id="CCLREGEXPUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>regexp_function</em><br>Defines the type of operation to perform. The regexp_function must be passed as a string in uppercase. The following are valid function names:<span class="conf-macro output-inline" data-hasbody="true" data-macro-name="table-plus"><div class="table-wrap"><table class="confluenceTable" id="TBL1750482850212"><colgroup class=""><col class=""/><col class=""/><col class=""/></colgroup><tbody class=""><tr class=""><th class="confluenceTh"><p>Function Name</p></th><th class="confluenceTh"><p>Description</p></th><th class="confluenceTh"><p>Return</p><p>The CCLREGEXP() function returns different values depending on the regexp_function that is used.</p></th></tr><tr class=""><th class="confluenceTh"><p>LIKE</p></th><td class="confluenceTd"><p>Perform regular expression pattern matching.</p></td><td class="confluenceTd"><p>Returns <strong>1</strong> if the regular expression is found, and returns <strong>0</strong> if the regular expression is not found.</p></td></tr><tr class=""><th class="confluenceTh"><p>FIND</p></th><td class="confluenceTd"><p>Find an occurrence of a regular expression.</p></td><td class="confluenceTd"><p>Returns the position of the source string where the regular expression is found.</p></td></tr><tr class=""><th class="confluenceTh"><p>COUNT</p></th><td class="confluenceTd"><p>Count the occurrences of a regular expression.</p></td><td class="confluenceTd"><p>Returns the number of times the regular expression is found.</p></td></tr></tbody></table></div>
-
-</span><em style="letter-spacing: 0.0px;">regexp_record</em></br></p><p>Defines the name of a record structure that has been previously defined with the following fields at level 1.<span class="conf-macro output-inline" data-hasbody="true" data-macro-name="table-plus"><div class="table-wrap"><table class="confluenceTable" id="TBL1750482850213"><colgroup class=""><col class=""/><col class=""/><col class=""/><col class=""/></colgroup><tbody class=""><tr class=""><th class="confluenceTh"><p>Name</p></th><th class="confluenceTh"><p>Data Type</p></th><th class="confluenceTh">Input or Output</th><th class="confluenceTh"><p>Description</p></th></tr><tr class=""><th class="confluenceTh"><p>FLG</p></th><td class="confluenceTd"><p>I4</p></td><td class="confluenceTd"><strong>Input:</strong> LIKE, COUNT, and FIND</td><td class="confluenceTd"><p>Case sensitivity flag:</p><ul><li><strong>0:</strong> Case sensitive</li><li><strong>1</strong>: Case insensitive</li></ul></td></tr><tr class=""><th class="confluenceTh"><p>SRC</p></th><td class="confluenceTd"><p>VC</p></td><td class="confluenceTd"><strong>Input:</strong> LIKE, COUNT, and FIND</td><td class="confluenceTd"><p>Source text to search</p></td></tr><tr class=""><th class="confluenceTh"><p>PAT</p></th><td class="confluenceTd"><p>VC</p></td><td class="confluenceTd"><strong>Input:</strong><span> LIKE, COUNT, and FIND</span></td><td class="confluenceTd"><p>Regular expression or text string to search for</p></td></tr><tr class=""><th class="confluenceTh"><p>POS</p></th><td class="confluenceTd"><p>I4</p></td><td class="confluenceTd"><strong>Input:</strong> FIND</td><td class="confluenceTd"><p>Position of source text to begin search</p></td></tr><tr class=""><th class="confluenceTh"><p>OCC</p></th><td class="confluenceTd"><p>I4</p></td><td class="confluenceTd"><strong>Input:</strong> FIND</td><td class="confluenceTd"><p>Occurrence of regular expression or text string to search for</p></td></tr><tr class=""><th class="confluenceTh">LEN</th><td class="confluenceTd">I4</td><td class="confluenceTd"><strong>Output:</strong> FIND</td><td class="confluenceTd">Length of string found</td></tr></tbody></table></div>
-
-</span><span style="letter-spacing: 0.0px;">The following RECORD command creates a record structure that meets these requirements:</span></p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>record recreg(
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CCLREGEXP</h1>
+      </header>
+      <div class="doc-content">
+<p>CCLREGEXP( ) provides regular expression pattern matching. Discern Explorer versions 8.13.0 and 9.01.0 introduced LIKE, FIND, and COUNT modes. Discern Explorer versions 8.17.4 and 9.05.4 resolve memory issue for FIND|COUNT mode when total size of search and pattern strings exceed 1000 characters.</p><p>CCLREGEXP( ) uses the Portable Operating System Interface (POSIX) metacharacter set for regular expression pattern matching. See the OPERATOR( ) function for a description of the POSIX metacharacter set.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CCLREGEXP(regexp_function,regexp_record)</code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">regexp_function</div><p>Defines the type of operation to perform. The regexp_function must be passed as a string in uppercase. The following are valid function names:<div><table><thead><tr><th><p>Function Name</p></th><th><p>Description</p></th><th><p>Return</p><p>The CCLREGEXP() function returns different values depending on the regexp_function that is used.</p></th></tr></thead><tbody><tr><th><p>LIKE</p></th><td><p>Perform regular expression pattern matching.</p></td><td><p>Returns <strong>1</strong> if the regular expression is found, and returns <strong>0</strong> if the regular expression is not found.</p></td></tr><tr><th><p>FIND</p></th><td><p>Find an occurrence of a regular expression.</p></td><td><p>Returns the position of the source string where the regular expression is found.</p></td></tr><tr><th><p>COUNT</p></th><td><p>Count the occurrences of a regular expression.</p></td><td><p>Returns the number of times the regular expression is found.</p></td></tr></tbody></table></div>
+<em>regexp_record</em></p></div><p>Defines the name of a record structure that has been previously defined with the following fields at level 1.<div><table><thead><tr><th><p>Name</p></th><th><p>Data Type</p></th><th>Input or Output</th><th><p>Description</p></th></tr></thead><tbody><tr><th><p>FLG</p></th><td><p>I4</p></td><td><strong>Input:</strong> LIKE, COUNT, and FIND</td><td><p>Case sensitivity flag:</p><ul><li><strong>0:</strong> Case sensitive</li><li><strong>1</strong>: Case insensitive</li></ul></td></tr><tr><th><p>SRC</p></th><td><p>VC</p></td><td><strong>Input:</strong> LIKE, COUNT, and FIND</td><td><p>Source text to search</p></td></tr><tr><th><p>PAT</p></th><td><p>VC</p></td><td><strong>Input:</strong> LIKE, COUNT, and FIND</td><td><p>Regular expression or text string to search for</p></td></tr><tr><th><p>POS</p></th><td><p>I4</p></td><td><strong>Input:</strong> FIND</td><td><p>Position of source text to begin search</p></td></tr><tr><th><p>OCC</p></th><td><p>I4</p></td><td><strong>Input:</strong> FIND</td><td><p>Occurrence of regular expression or text string to search for</p></td></tr><tr><th>LEN</th><td>I4</td><td><strong>Output:</strong> FIND</td><td>Length of string found</td></tr></tbody></table></div>
+The following RECORD command creates a record structure that meets these requirements:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">record recreg(
       1 flg = i4   
       1 src = vc   
       1 pat = vc   
       1 pos = i4   
       1 occ = i4   
       1 len = i4   
-    ) with protect</pre>
-</div></div><h2 id="CCLREGEXPUsingDiscernExplorer-Examples">Examples</h2><p>The below example performs case-sensitive and case-insensitive Find and Count functions searching for <strong>Brown</strong> in the text string: Mr. Brown lives in Brownsville and owns a brown car. The CALL ECHO commands in the example output the following:</p><p>Mr. Brown lives in Brownsville and owns a brown car.</p><p>Perform Case Insensitive Find</p><p>Occurrence 1 of 'Brown' was found at offset 5.</p><p>Occurrence 2 of 'Brown' was found at offset 15.</p><p>Occurrence 3 of 'Brown' was found at offset 23.</p><p>Perform Case Sensitive Find</p><p>Occurrence 1 of 'Brown' was found at offset 5.</p><p>Occurrence 2 of 'Brown' was found at offset 15.</p><p>Perform Case Sensitive Count</p><p>'Brown' was found 2 times.</p><p>Perform Case Insensitive Count</p><p>'Brown' was found 3 times.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program ccl_test_cclregexp go
+    ) with protect</code></pre></div><h2 id="examples">Examples</h2><p>The below example performs case-sensitive and case-insensitive Find and Count functions searching for <strong>Brown</strong> in the text string: Mr. Brown lives in Brownsville and owns a brown car. The CALL ECHO commands in the example output the following:</p><p>Mr. Brown lives in Brownsville and owns a brown car.</p><p>Perform Case Insensitive Find</p><p>Occurrence 1 of 'Brown' was found at offset 5.</p><p>Occurrence 2 of 'Brown' was found at offset 15.</p><p>Occurrence 3 of 'Brown' was found at offset 23.</p><p>Perform Case Sensitive Find</p><p>Occurrence 1 of 'Brown' was found at offset 5.</p><p>Occurrence 2 of 'Brown' was found at offset 15.</p><p>Perform Case Sensitive Count</p><p>'Brown' was found 2 times.</p><p>Perform Case Insensitive Count</p><p>'Brown' was found 3 times.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program ccl_test_cclregexp go
 create program ccl_test_cclregexp
  
 record recreg(
@@ -192,9 +101,7 @@ set cnt = cclregexp("COUNT",recreg)
 call echo(concat("'",recreg-&gt;pat, "'", " was found ", trim(cnvtstring(cnt)), " times."))    
 end
 go
-ccl_test_cclregexp go</pre>
-</div></div><p>The below example uses the PIECE( ) function to extract individual names from a comma-delimited list. CCLREGEXP( ) is used to determine if the name contains GR, followed by A or E, followed by any number of characters and an N. If the name matches that criteria, it is added to an output string. The CALL ECHO commands in the example output the following:</p><p>string_in: GRUB, GRANNY, Greer, Grayson, GREEN, GRAFEL, GRAHAM, Grander, GROVE</p><p>string_out:  GRANNY, Grayson, GREEN, Grander</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre> drop program ccl_test_cclregexp_piece go
+ccl_test_cclregexp go</code></pre></div><p>The below example uses the PIECE( ) function to extract individual names from a comma-delimited list. CCLREGEXP( ) is used to determine if the name contains GR, followed by A or E, followed by any number of characters and an N. If the name matches that criteria, it is added to an output string. The CALL ECHO commands in the example output the following:</p><p>string_in: GRUB, GRANNY, Greer, Grayson, GREEN, GRAFEL, GRAHAM, Grander, GROVE</p><p>string_out:  GRANNY, Grayson, GREEN, Grander</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl"> drop program ccl_test_cclregexp_piece go
 create program ccl_test_cclregexp_piece
   
  
@@ -231,20 +138,9 @@ call echo(concat("string_in: ", string_in))
 call echo(concat("string_out: ",string_out))
 end
 go
-ccl_test_cclregexp_piece go</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 585, "requestCorrelationId": "1bc599a689eb4a76"}</span>
+ccl_test_cclregexp_piece go</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

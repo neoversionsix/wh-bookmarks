@@ -1,121 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>Validating Data Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validating Data — CCL Programming Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/Validating+Data+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="../ccl_functions/index.html">CCL Functions</a>
+        <a href="index.html" class="active">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<h2 id="ValidatingDataUsingDiscernExplorer-WorkStepsSummary">Work Steps Summary</h2><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/></colgroup><tbody><tr><th class="confluenceTh">Step</th><th class="confluenceTh">Task</th></tr><tr><td class="confluenceTd">1</td><td class="confluenceTd">CREATE SELECT</td></tr><tr><td class="confluenceTd">2</td><td class="confluenceTd">DEFINE AS PAINT</td></tr><tr><td class="confluenceTd">3</td><td class="confluenceTd">DRAW BOX, LINES, TEXT</td></tr><tr><td class="confluenceTd">4</td><td class="confluenceTd">INIT VARIABLES</td></tr><tr><td class="confluenceTd">5</td><td class="confluenceTd">PUT IN ACCEPTS &amp; DEFAULTS</td></tr><tr><td class="confluenceTd">6</td><td class="confluenceTd">PUT IN HELP</td></tr><tr><th class="confluenceTh">7</th><th class="confluenceTh">PUT IN VALIDATION</th></tr><tr><td class="confluenceTd" colspan="1">8</td><td class="confluenceTd" colspan="1">ADDITIONAL PROGRAMMING CONSTRUCTS</td></tr></tbody></table></div><p><br/></p><p>You can validate the data entered by the users when running the program. This allows more control and restricts the user from running a program against an invalid value. Validation is now included in the program below.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>DROP PROGRAM CCL_SCREEN7 GO
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Programming Reference</span>
+        <h1>Validating Data</h1>
+      </header>
+      <div class="doc-content">
+<h2 id="work-steps-summary">Work Steps Summary</h2><div><table><thead><tr><th>Step</th><th>Task</th></tr></thead><tbody><tr><td>1</td><td>CREATE SELECT</td></tr><tr><td>2</td><td>DEFINE AS PAINT</td></tr><tr><td>3</td><td>DRAW BOX, LINES, TEXT</td></tr><tr><td>4</td><td>INIT VARIABLES</td></tr><tr><td>5</td><td>PUT IN ACCEPTS &amp; DEFAULTS</td></tr><tr><td>6</td><td>PUT IN HELP</td></tr><tr><th>7</th><th>PUT IN VALIDATION</th></tr><tr><td>8</td><td>ADDITIONAL PROGRAMMING CONSTRUCTS</td></tr></tbody></table></div><p><br/></p><p>You can validate the data entered by the users when running the program. This allows more control and restricts the user from running a program against an invalid value. Validation is now included in the program below.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">DROP PROGRAM CCL_SCREEN7 GO
 CREATE PROGRAM CCL_SCREEN7
 
 PAINT
@@ -150,22 +63,22 @@ SET PRINTER = CURACCEPT
 
 #LINE2
 
-SET HELP =	SELECT INTO "NL:"
+SET HELP =    SELECT INTO "NL:"
 
 USER = SUBSTRING(1,6,P.USERNAME),
 NAME = SUBSTRING(1,50,P.NAME_FULL_FORMATTED)
 
-FROM	PRSNL P
-WHERE	P.USERNAME &gt;= CNVTUPPER(CURACCEPT)
-ORDER	P.USERNAME
+FROM    PRSNL P
+WHERE    P.USERNAME &gt;= CNVTUPPER(CURACCEPT)
+ORDER    P.USERNAME
 WITH NOCOUNTER,MAXQUAL(P,50)
 
-SET VALIDATE =	SELECT INTO "NL:"
+SET VALIDATE =    SELECT INTO "NL:"
 
 USER = SUBSTRING(1,6,P.USERNAME)
 
-FROM	PRSNL P
-WHERE	P.USERNAME = CURACCEPT
+FROM    PRSNL P
+WHERE    P.USERNAME = CURACCEPT
 WITH NOCOUNTER
 
 SET VALIDATE = 2
@@ -203,45 +116,22 @@ P.EMAIL,
 P.PHYSICIAN_IND,
 P.UPDT_DT_TM
 
-FROM	PRSNL P
-WHERE	P.USERNAME = PATSTRING(CNVTUPPER(USER_NAME))
+FROM    PRSNL P
+WHERE    P.USERNAME = PATSTRING(CNVTUPPER(USER_NAME))
 
 WITH NOCOUNTER
 
 END
-GO
-</pre>
-</div></div><p>Two methods are available for validating data that is entered in an input field.</p><ul><li>You can use a CALL ACCEPT command and a WHERE clause.</li><li>You can use a SET VALIDATE command before the CALL ACCEPT command.</li></ul><p>Both of these methods are described below.</p><p><strong><em>Using the WHERE Clause</em></strong></p><p>To validate data using the CALL ACCEPT command, use the WHERE clause defined in the syntax of the command:</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CALL ACCEPT (begin_row, begin_col,
-	"picture[;{modifier}]" [,default]
-[WHERE qualification])
-</pre>
-</div></div><p>For example, to validate that a user has entered only "LP01", "LP02", "LP03", or "MINE" when the CALL ACCEPT command for printers is performed, include the WHERE clause shown below in the CALL ACCEPT command.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CALL ACCEPT(5,38,"PPPP;CUP","MINE" WHERE CURACCEPT IN ("LP01","LP02","LP03","MINE"))
-</pre>
-</div></div><p>This WHERE clause forces <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> to check the value of CURACCEPT against the values defined with the IN statement. If the user enters anything other than these values, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> redisplays the default value in the input field and does not allow the user to bypass the field until one of the valid values is entered.</p><p>While this is a quick way to validate data, you are limited to a few hard-coded values against which validation can be performed. If you want to flex the valid values based on data stored in the system, use the SET VALIDATE command.</p><p><strong><em>Using SET VALIDATE</em></strong></p><p>The SET VALIDATE command is similar to the SET HELP command because you can read any table and validate the input against values stored on that table. The syntax of the SET VALIDATE command is shown below:</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>SET VALIDATE = validate_option</pre>
-</div></div><p>Five options are available with the SET VALIDATE command.</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/></colgroup><tbody><tr><th class="confluenceTh"><p>Option</p></th><th class="confluenceTh"><p>Description</p></th></tr><tr><td class="confluenceTd"><p>Qual_num</p></td><td class="confluenceTd"><p>A qualifying number. When the SELECT option is used with the SET VALIDATE command, ensure that a second SET VALIDATE is issued to identify what action to take when input is entered for a CALL ACCEPT command. The following options are valid: <br class="atl-forced-newline"/> 0 Validate the data if no matches are found on the table. This is the default. <br class="atl-forced-newline"/> 1 Validate the data when only one record on the table matches the entered value. <br class="atl-forced-newline"/> 2 Validate the data if it occurs one or more times on the table.</p></td></tr><tr><td class="confluenceTd"><p>OFF</p></td><td class="confluenceTd"><p>Turns validation off.</p></td></tr><tr><td class="confluenceTd"><p>OPTIONAL</p></td><td class="confluenceTd"><p>The user can press &lt;Return&gt; through the prompt.</p></td></tr><tr><td class="confluenceTd"><p>REQUIRED</p></td><td class="confluenceTd"><p>The user must respond to the prompt with a valid value.</p></td></tr><tr><td class="confluenceTd"><p>SELECT command</p></td><td class="confluenceTd"><p>Any valid Discern Explorer query reading tables from the Data Dictionary.</p></td></tr></tbody></table></div><p>The options OFF, OPTIONAL, and REQUIRED are self-explanatory; only the SELECT command and qual_num options are described below.</p><p>To use the SELECT command option, you must identify a table and the value to be validated, similar to how you use the SELECT command in the SET HELP command. One difference between these two commands is that you <em>must</em> use the WHERE clause in the SET VALIDATE command because <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> needs to know what you are validating against (that you are checking the value of the CURACCEPT variable against the value of a field in a particular table). Be sure to use the equal (=) relational operator in the WHERE clause. If you use the greater than or equal to (&gt;=) relational operator, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> validates only that the value entered is greater than or equal to a value in the table.</p><p>The example below validates the input against the PRSNL table.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>SET VALIDATE =	SELECT INTO "NL:"
+GO</code></pre></div><p>Two methods are available for validating data that is entered in an input field.</p><ul><li>You can use a CALL ACCEPT command and a WHERE clause.</li><li>You can use a SET VALIDATE command before the CALL ACCEPT command.</li></ul><p>Both of these methods are described below.</p><p><strong><em>Using the WHERE Clause</em></strong></p><p>To validate data using the CALL ACCEPT command, use the WHERE clause defined in the syntax of the command:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALL ACCEPT (begin_row, begin_col,
+    "picture[;{modifier}]" [,default]
+[WHERE qualification])</code></pre></div><p>For example, to validate that a user has entered only "LP01", "LP02", "LP03", or "MINE" when the CALL ACCEPT command for printers is performed, include the WHERE clause shown below in the CALL ACCEPT command.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CALL ACCEPT(5,38,"PPPP;CUP","MINE" WHERE CURACCEPT IN ("LP01","LP02","LP03","MINE"))</code></pre></div><p>This WHERE clause forces Discern Explorer to check the value of CURACCEPT against the values defined with the IN statement. If the user enters anything other than these values, Discern Explorer redisplays the default value in the input field and does not allow the user to bypass the field until one of the valid values is entered.</p><p>While this is a quick way to validate data, you are limited to a few hard-coded values against which validation can be performed. If you want to flex the valid values based on data stored in the system, use the SET VALIDATE command.</p><p><strong><em>Using SET VALIDATE</em></strong></p><p>The SET VALIDATE command is similar to the SET HELP command because you can read any table and validate the input against values stored on that table. The syntax of the SET VALIDATE command is shown below:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">SET VALIDATE = validate_option</code></pre></div><p>Five options are available with the SET VALIDATE command.</p><div><table><thead><tr><th><p>Option</p></th><th><p>Description</p></th></tr></thead><tbody><tr><td><p>Qual_num</p></td><td><p>A qualifying number. When the SELECT option is used with the SET VALIDATE command, ensure that a second SET VALIDATE is issued to identify what action to take when input is entered for a CALL ACCEPT command. The following options are valid: <br/> 0 Validate the data if no matches are found on the table. This is the default. <br/> 1 Validate the data when only one record on the table matches the entered value. <br/> 2 Validate the data if it occurs one or more times on the table.</p></td></tr><tr><td><p>OFF</p></td><td><p>Turns validation off.</p></td></tr><tr><td><p>OPTIONAL</p></td><td><p>The user can press &lt;Return&gt; through the prompt.</p></td></tr><tr><td><p>REQUIRED</p></td><td><p>The user must respond to the prompt with a valid value.</p></td></tr><tr><td><p>SELECT command</p></td><td><p>Any valid Discern Explorer query reading tables from the Data Dictionary.</p></td></tr></tbody></table></div><p>The options OFF, OPTIONAL, and REQUIRED are self-explanatory; only the SELECT command and qual_num options are described below.</p><p>To use the SELECT command option, you must identify a table and the value to be validated, similar to how you use the SELECT command in the SET HELP command. One difference between these two commands is that you <em>must</em> use the WHERE clause in the SET VALIDATE command because Discern Explorer needs to know what you are validating against (that you are checking the value of the CURACCEPT variable against the value of a field in a particular table). Be sure to use the equal (=) relational operator in the WHERE clause. If you use the greater than or equal to (&gt;=) relational operator, Discern Explorer validates only that the value entered is greater than or equal to a value in the table.</p><p>The example below validates the input against the PRSNL table.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">SET VALIDATE =    SELECT INTO "NL:"
 USER = SUBSTRING(1,6,P.USERNAME)
-FROM	PRSNL P
-WHERE	P.USERNAME = CURACCEPT
+FROM    PRSNL P
+WHERE    P.USERNAME = CURACCEPT
 WITH NOCOUNTER
-SET VALIDATE = 2
-</pre>
-</div></div><p>When you use a SET VALIDATE command to perform validation, do not use a WHERE clause in the CALL ACCEPT command. Also, when you use the SET VALIDATE command and you do not plan to validate other data in the program, place a SET VALIDATE = OFF command after the CALL ACCEPT command to deactivate validation. Otherwise, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> continues to validate everything the user enters against the table defined in the SET VALIDATE command.</p><p>Another important option of the SET VALIDATE command is qual_num. Ensure that the SET VALIDATE = qual_num command <em>always</em> follows a SET VALIDATE command. The qual_num option identifies how <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> validates the data and can be either "0", "1", or "2". If you do not use the qual_num option after the SET VALIDATE command, the default is zero.</p><p>When you use SET VALIDATE = 0, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> allows <em>any</em> value to be entered and, in effect, will not validate against the table you identified in the SELECT portion of the command. Therefore, do not use the SET VALIDATE = 0 command when you are validating against tables you are reading.</p><p>Using "1" in the SET VALIDATE command indicates that you want to validate the data when only one record on the table matches the entered value. Using "2" in the SET VALIDATE command tells <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> to accept the data if it occurs one or more times in the file. SET VALIDATE = 2 is typically used.</p>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 605, "requestCorrelationId": "9f8a78a3bcc8ed4c"}</span>
+SET VALIDATE = 2</code></pre></div><p>When you use a SET VALIDATE command to perform validation, do not use a WHERE clause in the CALL ACCEPT command. Also, when you use the SET VALIDATE command and you do not plan to validate other data in the program, place a SET VALIDATE = OFF command after the CALL ACCEPT command to deactivate validation. Otherwise, Discern Explorer continues to validate everything the user enters against the table defined in the SET VALIDATE command.</p><p>Another important option of the SET VALIDATE command is qual_num. Ensure that the SET VALIDATE = qual_num command <em>always</em> follows a SET VALIDATE command. The qual_num option identifies how Discern Explorer validates the data and can be either "0", "1", or "2". If you do not use the qual_num option after the SET VALIDATE command, the default is zero.</p><p>When you use SET VALIDATE = 0, Discern Explorer allows <em>any</em> value to be entered and, in effect, will not validate against the table you identified in the SELECT portion of the command. Therefore, do not use the SET VALIDATE = 0 command when you are validating against tables you are reading.</p><p>Using "1" in the SET VALIDATE command indicates that you want to validate the data when only one record on the table matches the entered value. Using "2" in the SET VALIDATE command tells Discern Explorer to accept the data if it occurs one or more times in the file. SET VALIDATE = 2 is typically used.</p>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

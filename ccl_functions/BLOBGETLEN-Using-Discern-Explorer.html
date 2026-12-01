@@ -1,124 +1,36 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>BLOBGETLEN Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOBGETLEN — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/BLOBGETLEN+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>Returns the total length of a long, longraw, blob, or clob data type. The WITH RDBARRAYFETCH = 1 control option is implicitly set if it is not used explicitly. If the query that uses the BLOBGETLEN() performs a sort, the sort must be done at the RDBMS level. Sorting done at the Discern Explorer level is not allowed.</p><h2 id="BLOBGETLENUsingDiscernExplorer-Syntax">Syntax</h2><p>BLOBGETLEN(Blob_Attribute)</p><h2 id="BLOBGETLENUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>Blob_Attribute</em></p><p>A long, longraw, blob, or clob data type field or value.</p><h2 id="BLOBGETLENUsingDiscernExplorer-Examples">Examples</h2><div class="code panel pdl conf-macro output-block" data-hasbody="true" data-macro-name="code" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">select into "NL:"
-	lb.long_blob_id
-	,lb.long_blob  
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>BLOBGETLEN</h1>
+      </header>
+      <div class="doc-content">
+<p>Returns the total length of a long, longraw, blob, or clob data type. The WITH RDBARRAYFETCH = 1 control option is implicitly set if it is not used explicitly. If the query that uses the BLOBGETLEN() performs a sort, the sort must be done at the RDBMS level. Sorting done at the Discern Explorer level is not allowed.</p><h2 id="syntax">Syntax</h2><p>BLOBGETLEN(Blob_Attribute)</p><h2 id="metasymbols">Metasymbols</h2><p><em>Blob_Attribute</em></p><p>A long, longraw, blob, or clob data type field or value.</p><h2 id="examples">Examples</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">select into "NL:"
+    lb.long_blob_id
+    ,lb.long_blob  
 from long_blob lb
 plan lb where lb.long_blob_id = $ID
 detail
@@ -126,21 +38,9 @@ detail
     imageDataSize = blobgetlen(lb.long_blob)  ;fetch full length of blob
     stat = MEMREALLOC(outbuf,1,build("C",imageDataSize)) 
     fullblob = blobget(outbuf,0,lb.long_blob)
-with rdbarrayfetch=1
-</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 566, "requestCorrelationId": "c109c4e85a7db5d7"}</span>
+with rdbarrayfetch=1</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

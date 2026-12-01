@@ -1,124 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>CCLTIMER( ) Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCLTIMER( ) — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/CCLTIMER%28+%29+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The CCLTIMER( ) function was introduced in <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> version 8.10.2. This function returns information about the time and resources used to process <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> commands. It requires either the COST or CALLECHO trace to be enabled. The function returns <strong>1</strong> if successful and <strong>0</strong> if unsuccessful.</p><h2 id="CCLTIMER()UsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>CCLTIMER(timer_index,mode[,buffer])
-</pre>
-</div></div><h2 id="CCLTIMER()UsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>timer_index</em></p><p>Up to five timers can be active with the <em>timer_index, </em>which is used to indicate the timer.</p><p><em>mode</em></p><p>Mode to process. The following modes are available:</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/></colgroup><tbody><tr><th class="confluenceTh"><p>Mode</p></th><th class="confluenceTh"><p>Description</p></th></tr><tr><td class="confluenceTd"><p>1</p></td><td class="confluenceTd"><p>Open timer or reset timer if close timer not called since last open timer</p></td></tr><tr><td class="confluenceTd"><p>2</p></td><td class="confluenceTd"><p>Get timer info and assign to a predefined C80 variable</p></td></tr><tr><td class="confluenceTd"><p>3</p></td><td class="confluenceTd"><p>Close timer</p></td></tr></tbody></table></div><p><em>buffer</em></p><p>A variable defined with a C80 data type. Used with Mode 2.</p><h2 id="CCLTIMER()UsingDiscernExplorer-Examples">Examples</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program ccl_timer_test go
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>CCLTIMER( )</h1>
+      </header>
+      <div class="doc-content">
+<p>The CCLTIMER( ) function was introduced in Discern Explorer version 8.10.2. This function returns information about the time and resources used to process Discern Explorer commands. It requires either the COST or CALLECHO trace to be enabled. The function returns <strong>1</strong> if successful and <strong>0</strong> if unsuccessful.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">CCLTIMER(timer_index,mode[,buffer])</code></pre></div><h2 id="metasymbols">Metasymbols</h2><p><em>timer_index</em></p><p>Up to five timers can be active with the <em>timer_index, </em>which is used to indicate the timer.</p><p><em>mode</em></p><p>Mode to process. The following modes are available:</p><div><table><thead><tr><th><p>Mode</p></th><th><p>Description</p></th></tr></thead><tbody><tr><td><p>1</p></td><td><p>Open timer or reset timer if close timer not called since last open timer</p></td></tr><tr><td><p>2</p></td><td><p>Get timer info and assign to a predefined C80 variable</p></td></tr><tr><td><p>3</p></td><td><p>Close timer</p></td></tr></tbody></table></div><p><em>buffer</em></p><p>A variable defined with a C80 data type. Used with Mode 2.</p><h2 id="examples">Examples</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program ccl_timer_test go
 create program ccl_timer_test
 
 declare stat = i4
@@ -147,21 +57,9 @@ call echo(tbuf) ;display timer1 info
 set stat = ccltimer(1,TIMER_CLOSE)      ;close timer1
 set stat = ccltimer(2,TIMER_CLOSE)      ;close timer2 
 
-end go
-</pre>
-</div></div><p>When executed in a test environment, the above example echoed the below timer information.</p><p>CCLTIMER2(ela: 0.220000,cpu: 0.360000,bio= 0,dio= 0)<br>CCLTIMER2(ela: 0.010000,cpu: 0.000000,bio= 0,dio= 0)<br/>CCLTIMER1(ela: 0.230000,cpu: 0.360000,bio= 0,dio= 0)</br></p><p>Below is a description of the abbreviations from the above timer information.</p><ul><li><strong>ela:</strong> Indicates the elapsed time in seconds between the opening and closing or resetting of the timer.</li><li><strong>cpu:</strong> Indicates the time in seconds that <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> used the CPU between the opening and closing or resetting of the timer.</li><li><strong>bio=</strong> Indicates the number of buffer (memory) reads and writes that <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> performed between the opening and closing or resetting of the timer.</li><li><strong>dio=</strong> Indicates the number of disk reads and writes that <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> performed between the opening and closing or resetting of the timer.</li></ul>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 559, "requestCorrelationId": "a826ff0eb0acf670"}</span>
+end go</code></pre></div><p>When executed in a test environment, the above example echoed the below timer information.</p><p>CCLTIMER2(ela: 0.220000,cpu: 0.360000,bio= 0,dio= 0)<br/>CCLTIMER2(ela: 0.010000,cpu: 0.000000,bio= 0,dio= 0)<br>CCLTIMER1(ela: 0.230000,cpu: 0.360000,bio= 0,dio= 0)</br></p><p>Below is a description of the abbreviations from the above timer information.</p><ul><li><strong>ela:</strong> Indicates the elapsed time in seconds between the opening and closing or resetting of the timer.</li><li><strong>cpu:</strong> Indicates the time in seconds that Discern Explorer used the CPU between the opening and closing or resetting of the timer.</li><li><strong>bio=</strong> Indicates the number of buffer (memory) reads and writes that Discern Explorer performed between the opening and closing or resetting of the timer.</li><li><strong>dio=</strong> Indicates the number of disk reads and writes that Discern Explorer performed between the opening and closing or resetting of the timer.</li></ul>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

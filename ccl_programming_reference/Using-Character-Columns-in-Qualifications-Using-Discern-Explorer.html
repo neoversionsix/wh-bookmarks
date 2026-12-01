@@ -1,139 +1,36 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>Using Character Columns in Qualifications Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Using Character Columns in Qualifications — CCL Programming Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/Using+Character+Columns+in+Qualifications+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="../ccl_functions/index.html">CCL Functions</a>
+        <a href="index.html" class="active">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p><span style="letter-spacing: 0.0px;">If you qualify against a column that contains character data (instead of numeric data), you must embed in quotation marks the value to be compared to the column value. Character data stored in the system is case-sensitive; <strong>"ROB"</strong> is not the same as<strong> "rob"</strong> or <strong>"Rob"</strong>. You also can use a </span><em style="letter-spacing: 0.0px;">wildcard</em><span style="letter-spacing: 0.0px;"> to identify part of the text. The wildcard indicates that as long as the specified text is found, it does not matter what is in the rest of the column. For example, to include information for people whose last names begin with <strong>"ROB"</strong> no matter what characters follow the <strong>"B"</strong>, enter the following command:</span></p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>WHERE P.NAME_LAST_KEY = "ROB*"</pre>
-</div></div><p><span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> uses three wildcards.</p><ul><li>The asterisk (*) wildcard can represent multiple characters. If you use the ROB* qualification shown above, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> extracts names such as Robb, Robbins, Robertson, Robinson, and so on, as long as the first three letters are "ROB". <br class="atl-forced-newline"><br class="atl-forced-newline"/></br></li><li><p>The question mark (?) wildcard represents a single character. For example, in the command below, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> searches for all names that begin with "R", end with "B", and have a single letter between the "R" and "B".</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>"WHERE P.NAME_LAST_KEY = "R?B"</pre>
-</div></div><p>In this case, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> extracts names such as RAB, RIB, or ROB. Use the asterisk wildcard after the "B" ("R?B*") to include names such as RABIN, RIBBET, or ROBERTSON. <br class="atl-forced-newline"/><br class="atl-forced-newline"/></p></li><li><p>The backslash ( \ ) wildcard begins an exact search. For example, if you want to search for an asterisk or question mark, precede the asterisk or question mark with a backslash. For example, in the command below, <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> searches for a procedure called *T COUNT.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>WHERE O.ORDER_MNEMONIC = "\*T COUNT"</pre>
-</div></div></li></ul>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 591, "requestCorrelationId": "2394b55323db32be"}</span>
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Programming Reference</span>
+        <h1>Using Character Columns in Qualifications</h1>
+      </header>
+      <div class="doc-content">
+<p>If you qualify against a column that contains character data (instead of numeric data), you must embed in quotation marks the value to be compared to the column value. Character data stored in the system is case-sensitive; <strong>"ROB"</strong> is not the same as<strong> "rob"</strong> or <strong>"Rob"</strong>. You also can use a <em>wildcard</em> to identify part of the text. The wildcard indicates that as long as the specified text is found, it does not matter what is in the rest of the column. For example, to include information for people whose last names begin with <strong>"ROB"</strong> no matter what characters follow the <strong>"B"</strong>, enter the following command:</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">WHERE P.NAME_LAST_KEY = "ROB*"</code></pre></div><p>Discern Explorer uses three wildcards.</p><ul><li>The asterisk (*) wildcard can represent multiple characters. If you use the ROB* qualification shown above, Discern Explorer extracts names such as Robb, Robbins, Robertson, Robinson, and so on, as long as the first three letters are "ROB". <br/><br/></li><li><p>The question mark (?) wildcard represents a single character. For example, in the command below, Discern Explorer searches for all names that begin with "R", end with "B", and have a single letter between the "R" and "B".</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">"WHERE P.NAME_LAST_KEY = "R?B"</code></pre></div><p>In this case, Discern Explorer extracts names such as RAB, RIB, or ROB. Use the asterisk wildcard after the "B" ("R?B*") to include names such as RABIN, RIBBET, or ROBERTSON. <br/><br/></p></li><li><p>The backslash ( \ ) wildcard begins an exact search. For example, if you want to search for an asterisk or question mark, precede the asterisk or question mark with a backslash. For example, in the command below, Discern Explorer searches for a procedure called *T COUNT.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">WHERE O.ORDER_MNEMONIC = "\*T COUNT"</code></pre></div></li></ul>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

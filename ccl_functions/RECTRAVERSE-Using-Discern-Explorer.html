@@ -1,125 +1,34 @@
-
 <!DOCTYPE html>
-
 <html lang="en-US">
 <head>
-<!-- Start SiteCatalyst code --><!-- End SiteCatalyst code -->
-
-
-<title>RECTRAVERSE Using Discern Explorer - Discern Help Pages - Cerner Wiki</title>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>.ia-fixed-sidebar, .ia-splitter-left {width: 285px;}.theme-default .ia-splitter #main {margin-left: 285px;}.ia-fixed-sidebar {visibility: hidden;}</style>
-
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RECTRAVERSE — CCL Function Reference</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/ccl-docs.css">
+  <script src="../assets/ccl-docs.js"></script>
 </head>
-<body class="theme-default aui-layout aui-theme-default" id="com-atlassian-confluence">
-<div id="stp-licenseStatus-banner"></div>
-<div id="workflow-page-status" style="display: none;"><fieldset class="hidden parameters">
-<input id="stateName" type="hidden" value="Published"/><input id="hoverDescription" type="hidden" value="Published"/><input id="finalState" type="hidden" value="true"/><input id="hasFinalState" type="hidden" value="true"/><input id="publishedView" type="hidden" value="true"/><input id="taskable" type="hidden" value="false"/><input id="activeTasks" type="hidden" value="0"/><input id="pageAssignable" type="hidden" value="false"/><input id="workflowAdmin" type="hidden" value="false"/><input id="anonymous" type="hidden" value="true"/><input id="alternateViewStateName" type="hidden" value="View"/><input id="alternateViewUrl" type="hidden" value="/display/1101discernHP/RECTRAVERSE+Using+Discern+Explorer?draft=true"/><input id="activityVisible" type="hidden" value="true"/><input id="approvalMinQuery" type="hidden" value="5"/><input id="showDocumentActivity" type="hidden" value="true"/><input id="alternateViewTitle" type="hidden" value="View latest version of page"/></fieldset></div>
-<div style="display: none;"></div>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <nav class="doc-nav-links" aria-label="Documentation navigation">
+        <a href="../index.html">Home</a>
+        <span class="doc-nav-sep">/</span>
+        <a href="index.html" class="active">CCL Functions</a>
+        <a href="../ccl_programming_reference/index.html">Programming Reference</a>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+    </div>
+  </header>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- CTSSOL-29742: Add Page To Book -->
-
-
-<div id="page">
-<div id="full-height-container">
-
-
-<div class="ia-splitter">
-
-<!-- \#header -->
-<main class="aui-page-panel" id="main" role="main">
-<!-- \#main-header -->
-<div id="sidebar-container">
-</div><!-- \#sidebar-container -->
-
-
-<div class="page view" id="content">
-<div id="action-messages">
-</div>
-
-
-
-
-
-
-<div class="wiki-content" id="main-content">
-<div class="wiki-content">
-<p>The RecTraverse function dynamically traverses a record structure to display names, types, and values, in addition to setting values in the record structure. This kind of structure is a tree data structure, and the modes listed below are used to traverse it. This function was introduced in <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> version 8.11.3.</p><h2 id="RECTRAVERSEUsingDiscernExplorer-Syntax">Syntax</h2><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>RecTraverse(mode,rec,buf[,expr1[,expr2]])  
-</pre>
-</div></div><h2 id="RECTRAVERSEUsingDiscernExplorer-Metasymbols">Metasymbols</h2><p><em>mode</em> <br>An integer value that indicates the performed operation.</br></p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/><col/><col/></colgroup><tbody><tr><th class="confluenceTh"><p>Mode</p></th><th class="confluenceTh"><p>Description</p></th><th class="confluenceTh"><p>Parameters (:r - Read Only, :w - Write Only, :rw - Read and Write)</p></th><th class="confluenceTh"><p>Notes</p></th></tr><tr><td class="confluenceTd"><p>0</p></td><td class="confluenceTd"><p>Init</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw</p></td><td class="confluenceTd"><p>Initialize the RecTraverse function.</p></td></tr><tr><td class="confluenceTd"><p>1</p></td><td class="confluenceTd"><p>First</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw</p></td><td class="confluenceTd"><p>Set to the first child node of the parent.</p></td></tr><tr><td class="confluenceTd"><p>2</p></td><td class="confluenceTd"><p>Next</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw</p></td><td class="confluenceTd"><p>Set to the next sibling node of the parent.</p></td></tr><tr><td class="confluenceTd"><p>3</p></td><td class="confluenceTd"><p>SetPar</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, dim:r</p></td><td class="confluenceTd"><p>Set to the parent node for this child node.</p></td></tr><tr><td class="confluenceTd"><p>4</p></td><td class="confluenceTd"><p>GetTotDim</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, totdim:w</p></td><td class="confluenceTd"><p>Get the total dimension (size) of the segment.</p></td></tr><tr><td class="confluenceTd"><p>5</p></td><td class="confluenceTd"><p>SetDim</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, dim:r</p></td><td class="confluenceTd"><p>Set to the position (occur) you want for the segment.</p></td></tr><tr><td class="confluenceTd"><p>6</p></td><td class="confluenceTd"><p>GetName</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, name:w, type:w</p></td><td class="confluenceTd"><div class="content-wrapper"><p>Get the node name and type.</p><ul><li>The node type is set to a string in the format of <em>segment type|field type|full field type</em>.</li></ul><p><em>segment type</em></p><ul><li>Set to <strong>S</strong> if the current node is a record structure segment item. In the RECORD command, a segment item is an item that is not assigned a data type and uses an integer value inside square brackets ([ ]). For example, 1 Seg_List[10].</li><li>Set to <strong>L</strong> if the current node is a record structure list item. In the RECORD command, a list item is an item that is not assigned a data type and uses an asterisks (*) inside square brackets. For example, 1 List[*].</li><li>Set to <strong>G</strong> if the current node is a record structure group item. In the RECORD command, a group item is an item that is not assigned a data type, and does not use an integer value or an asterisk inside square brackets. For example, 1 Group_Item.</li><li>Set to <strong>F</strong> if the current node is a record structure field item. In the RECORD command, a field item is an item that is assigned a data type. For example, 1 Int_Fld = I4.</li></ul><p><em>field type</em></p><p>Set <em>field type</em> based on the data type of the field item.</p><ul><li>Set to <strong>C</strong> for character fields.</li><li>Set to<strong> I </strong>for integer fields.</li><li>Set to <strong>F</strong> for float fields.</li><li>Set to <strong>M</strong> for timestamp fields in <span class="conf-solution-name conf-macro output-inline" data-hasbody="false" data-macro-name="solution">Discern Explorer</span> versions 8.12.0 and higher.</li><li>Set to <strong>Q</strong> for datetime fields.</li><li>Set to <strong>W</strong> for long-64 fields.</li></ul><p><em>full field type</em></p><p>Set to the full data type of the field item. For example C10, VC, I4, F8, DF8, DM12, W8.</p></div></td></tr><tr><td class="confluenceTd"><p>7</p></td><td class="confluenceTd"><p>GetValue</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, value:w</p></td><td class="confluenceTd"><p>Get the value of the node.</p></td></tr><tr><td class="confluenceTd"><p>8</p></td><td class="confluenceTd"><p>SetValue</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, value:r</p></td><td class="confluenceTd"><p>Set the value of the node.</p></td></tr><tr><td class="confluenceTd"><p>9</p></td><td class="confluenceTd"><p>SetTotDim</p></td><td class="confluenceTd"><p>mode:r, rec:r, buf:rw, totdim:r</p></td><td class="confluenceTd"><p>Set the total dimension (size) of the segment.</p></td></tr></tbody></table></div><p><em>rec</em> <br/>The name of the record structure to traverse.</p><p><em>buf</em> <br/>The internal storage used by Rectraverse. It must be a character data type that is greater than or equal to 250 characters in 32-bit environments. In 64-bit environments, it must be a character data type that is greater than or equal to 300 characters.</p><p><em>expr1</em> <br/>An optional parameter based on the mode. It must be a variable or a record structure field item.</p><p><em>expr2</em> <br/>An optional parameter based on the mode. It must be a variable or a record structure field item.</p><h2 id="RECTRAVERSEUsingDiscernExplorer-Examples">Examples</h2><p>The example below creates a program that accepts a record structure name as a parameter. The program traverses the record structure and echoes the name, type, and value of items from that structure.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program test_rectraversesub go
+  <main class="doc-shell">
+    <article class="doc-article">
+      <header class="doc-header">
+        <span class="doc-badge">CCL Function Reference</span>
+        <h1>RECTRAVERSE</h1>
+      </header>
+      <div class="doc-content">
+<p>The RecTraverse function dynamically traverses a record structure to display names, types, and values, in addition to setting values in the record structure. This kind of structure is a tree data structure, and the modes listed below are used to traverse it. This function was introduced in Discern Explorer version 8.11.3.</p><h2 id="syntax">Syntax</h2><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">RecTraverse(mode,rec,buf[,expr1[,expr2]])  </code></pre></div><h2 id="metasymbols">Metasymbols</h2><div class="metasymbol"><div class="metasymbol-name">mode</div><p>An integer value that indicates the performed operation.</p></div><div><table><thead><tr><th><p>Mode</p></th><th><p>Description</p></th><th><p>Parameters (:r - Read Only, :w - Write Only, :rw - Read and Write)</p></th><th><p>Notes</p></th></tr></thead><tbody><tr><td><p>0</p></td><td><p>Init</p></td><td><p>mode:r, rec:r, buf:rw</p></td><td><p>Initialize the RecTraverse function.</p></td></tr><tr><td><p>1</p></td><td><p>First</p></td><td><p>mode:r, rec:r, buf:rw</p></td><td><p>Set to the first child node of the parent.</p></td></tr><tr><td><p>2</p></td><td><p>Next</p></td><td><p>mode:r, rec:r, buf:rw</p></td><td><p>Set to the next sibling node of the parent.</p></td></tr><tr><td><p>3</p></td><td><p>SetPar</p></td><td><p>mode:r, rec:r, buf:rw, dim:r</p></td><td><p>Set to the parent node for this child node.</p></td></tr><tr><td><p>4</p></td><td><p>GetTotDim</p></td><td><p>mode:r, rec:r, buf:rw, totdim:w</p></td><td><p>Get the total dimension (size) of the segment.</p></td></tr><tr><td><p>5</p></td><td><p>SetDim</p></td><td><p>mode:r, rec:r, buf:rw, dim:r</p></td><td><p>Set to the position (occur) you want for the segment.</p></td></tr><tr><td><p>6</p></td><td><p>GetName</p></td><td><p>mode:r, rec:r, buf:rw, name:w, type:w</p></td><td><p>Get the node name and type.</p><ul><li>The node type is set to a string in the format of <em>segment type|field type|full field type</em>.</li></ul><p><em>segment type</em></p><ul><li>Set to <strong>S</strong> if the current node is a record structure segment item. In the RECORD command, a segment item is an item that is not assigned a data type and uses an integer value inside square brackets ([ ]). For example, 1 Seg_List[10].</li><li>Set to <strong>L</strong> if the current node is a record structure list item. In the RECORD command, a list item is an item that is not assigned a data type and uses an asterisks (*) inside square brackets. For example, 1 List[*].</li><li>Set to <strong>G</strong> if the current node is a record structure group item. In the RECORD command, a group item is an item that is not assigned a data type, and does not use an integer value or an asterisk inside square brackets. For example, 1 Group_Item.</li><li>Set to <strong>F</strong> if the current node is a record structure field item. In the RECORD command, a field item is an item that is assigned a data type. For example, 1 Int_Fld = I4.</li></ul><p><em>field type</em></p><p>Set <em>field type</em> based on the data type of the field item.</p><ul><li>Set to <strong>C</strong> for character fields.</li><li>Set to<strong> I </strong>for integer fields.</li><li>Set to <strong>F</strong> for float fields.</li><li>Set to <strong>M</strong> for timestamp fields in Discern Explorer versions 8.12.0 and higher.</li><li>Set to <strong>Q</strong> for datetime fields.</li><li>Set to <strong>W</strong> for long-64 fields.</li></ul><p><em>full field type</em></p><p>Set to the full data type of the field item. For example C10, VC, I4, F8, DF8, DM12, W8.</p></td></tr><tr><td><p>7</p></td><td><p>GetValue</p></td><td><p>mode:r, rec:r, buf:rw, value:w</p></td><td><p>Get the value of the node.</p></td></tr><tr><td><p>8</p></td><td><p>SetValue</p></td><td><p>mode:r, rec:r, buf:rw, value:r</p></td><td><p>Set the value of the node.</p></td></tr><tr><td><p>9</p></td><td><p>SetTotDim</p></td><td><p>mode:r, rec:r, buf:rw, totdim:r</p></td><td><p>Set the total dimension (size) of the segment.</p></td></tr></tbody></table></div><div class="metasymbol"><div class="metasymbol-name">rec</div><p>The name of the record structure to traverse.</p></div><div class="metasymbol"><div class="metasymbol-name">buf</div><p>The internal storage used by Rectraverse. It must be a character data type that is greater than or equal to 250 characters in 32-bit environments. In 64-bit environments, it must be a character data type that is greater than or equal to 300 characters.</p></div><div class="metasymbol"><div class="metasymbol-name">expr1</div><p>An optional parameter based on the mode. It must be a variable or a record structure field item.</p></div><div class="metasymbol"><div class="metasymbol-name">expr2</div><p>An optional parameter based on the mode. It must be a variable or a record structure field item.</p></div><h2 id="examples">Examples</h2><p>The example below creates a program that accepts a record structure name as a parameter. The program traverses the record structure and echoes the name, type, and value of items from that structure.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program test_rectraversesub go
 create program test_rectraversesub
    ;RecTraverse(&lt;mode&gt;,&lt;rec&gt;,&lt;buf&gt;[,&lt;expr1&gt;[,&lt;expr2&gt;]]) 
    ;&lt;mode&gt;::  mode for record traverse
@@ -207,34 +116,31 @@ create program test_rectraversesub
     call echo(build("&gt;&gt;&gt;lev=",lev,",numkid=",rectrav-&gt;numkid),1,7)  
     return(rectrav-&gt;numkid)
    end 
-end go
-</pre>
-</div></div><p>The example below creates a program that defines a record structure named REC. It assigns values to different items in the structure, and then calls the test_rectraversesub program.</p><div class="preformatted panel conf-macro output-block" data-hasbody="true" data-macro-name="noformat"><div class="preformattedContent panelContent">
-<pre>drop program ccl_test_rectraverse go
+end go</code></pre></div><p>The example below creates a program that defines a record structure named REC. It assigns values to different items in the structure, and then calls the test_rectraversesub program.</p><div class="code-block" data-lang="CCL"><pre><code class="language-ccl">drop program ccl_test_rectraverse go
 create program ccl_test_rectraverse
 
 record rec(
-	1 i4_fld = i4
-	1 f8_fld = f8
-	1 dq8_fld = dq8
-	1 dm12_fld = dm12
-	1 w8_fld = w8
-	1 c10_fld = c10
-	1 vc_fld = vc
-	1 group
-		2 gfld1 = i4
-		2 gfld2 = dq8
-		2 gfld3 = vc
-	1 seg[2]
-		2 sfld1 = i4
-		2 sfld2 = dq8
-		2 sfld3 = vc
-	1 list[*]
-		2 lfld1 = i4
-		2 lfld2 = dq8
-		2 lfld3 = vc
-		)
-	
+    1 i4_fld = i4
+    1 f8_fld = f8
+    1 dq8_fld = dq8
+    1 dm12_fld = dm12
+    1 w8_fld = w8
+    1 c10_fld = c10
+    1 vc_fld = vc
+    1 group
+        2 gfld1 = i4
+        2 gfld2 = dq8
+        2 gfld3 = vc
+    1 seg[2]
+        2 sfld1 = i4
+        2 sfld2 = dq8
+        2 sfld3 = vc
+    1 list[*]
+        2 lfld1 = i4
+        2 lfld2 = dq8
+        2 lfld3 = vc
+        )
+    
 set rec-&gt;i4_fld = 1
 set rec-&gt;f8_fld = 2.0
 set rec-&gt;dq8_fld = cnvtdatetime("03-Feb-2016 12:45:30")
@@ -265,21 +171,9 @@ call echorecord(rec)
 
 execute test_rectraversesub rec
 
-end go
-</pre>
-</div></div>
-</div>
-</div>
-
-
-
-</div>
-
-</main><!-- \#main -->
-</div>
-</div>
-</div><!-- \#full-height-container -->
-<!-- \#page -->
-<span id="confluence-server-performance" style="display:none;">{"serverDuration": 549, "requestCorrelationId": "1f60b8dfbc7e13e3"}</span>
+end go</code></pre></div>
+      </div>
+    </article>
+  </main>
 </body>
 </html>
